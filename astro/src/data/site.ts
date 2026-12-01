@@ -17,7 +17,7 @@ export const site = {
   email: 'joanna@ethicagroup.ai',
   linkedin: 'https://www.linkedin.com/in/drjoannamichalska/',
   description:
-    'Independent AI advisory for boards and executive teams in regulated firms. Decide where to use AI, design oversight and scale with clear accountability.',
+    'Independent advisory for boards and executive teams in regulated firms. Decide where to use AI, design oversight and scale with clear accountability.',
 };
 
 export const nav = [
