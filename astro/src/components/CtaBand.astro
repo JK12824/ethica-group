@@ -1,0 +1,23 @@
+---
+import Arrow from './Arrow.astro';
+import { site } from '../data/site';
+interface Props { heading?: string; body?: string; secondary?: { href: string; label: string } }
+const {
+  heading = 'Start with a 20-minute conversation',
+  body = 'A 20-minute introductory call with Dr Joanna Michalska to talk through where you are with AI and which engagement fits.',
+  secondary,
+} = Astro.props;
+---
+<section class="cta-band section grain">
+  <div class="wrap">
+    <div data-reveal>
+      <p class="eyebrow">Next step</p>
+      <h2>{heading}</h2>
+      <p class="lede">{body}</p>
+    </div>
+    <div class="actions" data-reveal style="--d:.1s">
+      {secondary && <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>}
+      <a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a>
+    </div>
+  </div>
+</section>

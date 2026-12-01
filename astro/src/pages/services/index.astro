@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import joanna from '../../assets/joanna.jpg';
+import { site, services } from '../../data/site';
+---
+<Base title="Services" >
+  <section class="page-hero grain">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="eyebrow" data-reveal>Services</p>
+        <h1 data-reveal style="--d:.05s">AI advisory for boards and <em>executive teams</em></h1>
+        <p class="lede" data-reveal style="--d:.1s">Ethica helps leaders in regulated firms turn AI ambition into business value with clear accountability.</p>
+        <blockquote class="founder" data-reveal style="--d:.16s">
+          <p>I work directly with leadership teams as they choose where to use AI, put it into practice and scale what works. I bring 20 years in global banking, including leading transformation across jurisdictions and business functions.</p>
+          <footer><strong>Dr Joanna Michalska</strong> Founder and executive adviser</footer>
+        </blockquote>
+        <div class="actions" data-reveal style="--d:.2s"><a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a></div>
+      </div>
+      <div class="portrait" data-reveal style="--d:.1s">
+        <Image src={joanna} alt="Dr Joanna Michalska" widths={[320, 480, 720]} sizes="(max-width: 820px) 60vw, 26vw" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Advisory engagements">
+    <div class="wrap">
+      <div class="index-head" data-reveal>
+        <p class="eyebrow">Three engagements</p>
+        <p class="muted">One for each stage of AI adoption: exploring, implementing and scaling.</p>
+      </div>
+      {services.map((s) => (
+        <article class="row" data-reveal>
+          <div class="row-meta">
+            <span class="row-num">{s.num}</span>
+            <p class="row-verb">{s.verb}</p>
+            <p class="row-name">{s.name}</p>
+            <p class="row-stage">{s.stage}</p>
+          </div>
+          <div class="row-body">
+            <h2>{s.summaryHeading}</h2>
+            <p>{s.summary}</p>
+            <p class="leave"><strong>{s.leaveWithLead}</strong> {s.leaveWith}</p>
+            <a class="link" href={`/services/${s.slug}/`}>Explore {s.name} <Arrow /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr); gap: clamp(2rem, 7vw, 6rem); align-items: end; }
+  h1 { max-width: 13em; font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
+  .founder { margin: 2.5rem 0 0; padding: 0 0 0 1.5rem; border-left: 1px solid var(--gold); max-width: 38rem; }
+  .founder p { font-size: 1.02rem; color: #d4cec4; }
+  .founder footer { margin-top: 1rem; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+  .founder strong { display: block; color: var(--champagne); letter-spacing: 0.12em; margin-bottom: 0.2rem; }
+  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; }
+  .index-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-strong); }
+  .index-head .eyebrow { margin: 0; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.75rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); position: relative; }
+  .row::before { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease); }
+  .row:hover::before { transform: scaleX(1); }
+  .row-num { display: block; font: 600 clamp(3.5rem, 7vw, 5.5rem)/0.9 var(--serif); color: transparent; -webkit-text-stroke: 1px var(--gold); margin-bottom: 1.5rem; }
+  .row-verb { font: 600 0.75rem/1 var(--sans); letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .row-name { font: 600 1.3rem/1.35 var(--serif); color: var(--champagne); margin-bottom: 0.6rem; max-width: 16em; }
+  .row-stage { color: var(--muted); font-size: 0.92rem; }
+  .row-body h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+  .row-body p { color: #d4cec4; max-width: 38rem; }
+  .leave { padding: 1.1rem 1.25rem; background: var(--ink-3); border-left: 2px solid var(--gold); margin-block: 1.5rem 1.75rem; }
+  .leave strong { color: var(--gold); }
+  @media (max-width: 820px) {
+    .intro-grid, .row { grid-template-columns: 1fr; }
+    .portrait { max-width: 18rem; order: -1; }
+  }
+</style>

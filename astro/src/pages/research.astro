@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Hex from '../components/Hex.astro';
+import { site, research, serviceBySlug } from '../data/site';
+const topics = [
+  { id: 'authority', label: 'Authority' },
+  { id: 'accountability', label: 'Accountability' },
+  { id: 'decision-architecture', label: 'Decision architecture' },
+  { id: 'intervention-readiness', label: 'Intervention readiness' },
+];
+const assess = serviceBySlug('assess');
+---
+<Base title="Research" description="Research by Dr Joanna Michalska on authority, accountability, decision architecture and intervention readiness for AI in regulated firms.">
+  <section class="page-hero grain">
+    <div class="wrap r-hero">
+      <div>
+        <p class="eyebrow" data-reveal>Research</p>
+        <h1 data-reveal style="--d:.05s">Accountability for AI, <em>in practice</em></h1>
+        <p class="lede" data-reveal style="--d:.1s">I study how organisations put accountability for AI into practice and what changes when AI agents can act on their own.</p>
+      </div>
+      <div class="r-art" aria-hidden="true"><Hex /></div>
+    </div>
+    <nav class="wrap topics" aria-label="Research questions" data-reveal style="--d:.15s">
+      {topics.map((t, i) => (
+        <a href={`#${t.id}`}><span class="n">0{i + 1}</span>{t.label}<span class="down" aria-hidden="true">↓</span></a>
+      ))}
+    </nav>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {research.map((r, i) => {
+        const svc = serviceBySlug(r.service);
+        return (
+          <article class="r-row" id={r.id} data-reveal>
+            <div class="r-meta">
+              <span class="n">0{i + 1}</span>
+              <p class="eyebrow">{r.label}</p>
+              <h2>{r.question}</h2>
+            </div>
+            <div class="r-body">
+              {r.items.map((it) => (
+                <div class="item">
+                  <h3>{it.title}</h3>
+                  <p>{it.body}</p>
+                </div>
+              ))}
+              <a class="related" href={`/services/${svc.slug}/`}>
+                <span class="rl">Related engagement</span>
+                <span class="rn">{svc.name} <Arrow /></span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section on-paper" id="intervention-readiness" aria-labelledby="intervention-title">
+    <div class="wrap ir">
+      <div data-reveal>
+        <p class="eyebrow"><span class="num">04</span> Intervention readiness</p>
+        <h2 id="intervention-title">Can the people overseeing AI intervene in time?</h2>
+        <p class="partner">Research in collaboration with <a href="https://intervene.uk/">Intervene</a></p>
+      </div>
+      <div data-reveal style="--d:.08s">
+        <p class="lede">Together, we examine whether people overseeing AI can recognise a problem, make a decision and intervene in time. The focus is on what people can actually do when an AI system or agent is already acting.</p>
+        <ol class="chain" aria-label="Intervention sequence">
+          <li><span>Recognise</span> a problem</li>
+          <li><span>Decide</span> what to do</li>
+          <li><span>Intervene</span> in time</li>
+        </ol>
+        <a class="related light" href={`/services/${assess.slug}/`}>
+          <span class="rl">Related engagement</span>
+          <span class="rn">{assess.name} <Arrow /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section current grain" id="research-collaboration" aria-labelledby="culture-title">
+    <div class="wrap cur-grid">
+      <div data-reveal>
+        <p class="eyebrow">Current research</p>
+        <h2 id="culture-title">Measuring the culture that makes accountability work</h2>
+      </div>
+      <div data-reveal style="--d:.08s">
+        <p class="lede">Building on my PhD research, I’m exploring how leaders can measure and strengthen the behaviours that support accountability. Can people challenge a decision, raise a concern under pressure and act when their role requires it?</p>
+        <p>If you’re researching or testing a similar question in your organisation, I’d like to hear from you.</p>
+        <div class="actions"><a class="btn" href={`mailto:${site.email}?subject=Research%20collaboration`}>Discuss a research collaboration <Arrow /></a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .r-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.6fr); gap: 2rem; align-items: center; }
+  .r-art { opacity: 0.55; max-width: 18rem; justify-self: end; width: 100%; }
+  .topics { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line-strong); }
+  .topics a { display: flex; align-items: center; gap: 0.85rem; padding: 1.25rem 1rem 0 0; text-decoration: none; font: 500 0.95rem/1.3 var(--sans); color: var(--text); transition: color 0.3s; }
+  .topics a + a { padding-left: 1rem; border-left: 1px solid var(--line); }
+  .topics .n { font: 600 0.8rem/1 var(--serif); color: var(--gold); }
+  .topics .down { margin-left: auto; color: var(--gold); transition: transform 0.35s var(--ease); }
+  .topics a:hover { color: var(--champagne); }
+  .topics a:hover .down { transform: translateY(4px); }
+
+  .r-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.75rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
+  .r-row:first-child { padding-top: 0; }
+  .r-meta .n { display: block; font: 600 clamp(3rem, 6vw, 4.5rem)/0.9 var(--serif); color: transparent; -webkit-text-stroke: 1px var(--gold); margin-bottom: 1.25rem; }
+  .r-meta .eyebrow { margin-bottom: 1rem; }
+  .r-meta h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
+  .item + .item { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .item h3 { color: var(--champagne); }
+  .item p { color: #d4cec4; max-width: 38rem; }
+  .related { display: grid; gap: 0.4rem; margin-top: 2rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line-strong); text-decoration: none; max-width: 28rem; transition: border-color 0.3s, background 0.3s; }
+  .related:hover { border-color: var(--gold); background: rgb(201 162 91 / 0.07); }
+  .rl { font: 600 0.68rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .rn { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font: 600 1.05rem/1.3 var(--serif); color: var(--gold); }
+  .related :global(.arrow) { flex: none; transition: transform 0.35s var(--ease); }
+  .related:hover :global(.arrow) { transform: translateX(5px); }
+  .related.light { border-color: var(--paper-line); }
+  .related.light .rl { color: #6a5f51; }
+  .related.light .rn { color: var(--bronze); }
+  .related.light:hover { border-color: var(--bronze); background: rgb(122 82 29 / 0.06); }
+
+  .ir { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .ir h2 { color: #15120e; }
+  .partner { font-weight: 600; color: var(--bronze); }
+  .partner a { text-decoration-thickness: 1px; }
+  .chain { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--paper-line); }
+  .chain li { padding: 1.1rem 1rem 0 0; color: #4f463b; font-size: 0.95rem; position: relative; }
+  .chain li + li { padding-left: 1rem; border-left: 1px solid var(--paper-line); }
+  .chain span { display: block; font: 600 1.25rem/1.2 var(--serif); color: #15120e; margin-bottom: 0.25rem; }
+
+  .current { background: linear-gradient(135deg, #1d170f, #0a0908 65%); overflow: hidden; }
+  .cur-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+  .cur-grid p:not(.lede):not(.eyebrow) { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .r-hero { grid-template-columns: 1fr; }
+    .r-art { display: none; }
+    .topics { grid-template-columns: 1fr 1fr; }
+    .topics a, .topics a + a { padding: 1rem 0.75rem 1rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .r-row, .ir, .cur-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .chain { grid-template-columns: 1fr; } .chain li, .chain li + li { padding: 1rem 0; border-left: 0; border-bottom: 1px solid var(--paper-line); } }
+</style>

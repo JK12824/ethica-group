@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import { nav, services, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap top">
+    <div class="intro">
+      <Logo />
+      <p>Independent AI advisory for boards and executive teams in regulated firms.</p>
+      <a class="link" href={site.calendly}>Book a 20-minute call <Arrow /></a>
+    </div>
+    <nav aria-label="Footer navigation" class="cols">
+      <div>
+        <p class="h">Engagements</p>
+        <ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="h">Ethica</p>
+        <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="h">Contact</p>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.linkedin}>LinkedIn</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap bottom">
+    <span>© {year} {site.legalName}</span>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); background: var(--ink); color: var(--muted); font-size: 0.92rem; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .intro p { margin: 1.5rem 0 1.25rem; max-width: 22rem; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .h { font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+  ul a { text-decoration: none; color: #cfc9bf; transition: color 0.3s; overflow-wrap: anywhere; }
+  ul a:hover { color: var(--champagne); }
+  .bottom { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--line); font-size: 0.8rem; letter-spacing: 0.04em; }
+  .bottom a { text-decoration: none; }
+  .bottom a:hover { color: var(--champagne); }
+  @media (max-width: 820px) { .top { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr 1fr; } .cols > div:last-child { grid-column: 1 / -1; } }
+</style>

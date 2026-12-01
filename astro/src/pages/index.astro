@@ -1,0 +1,218 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hex from '../components/Hex.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import joanna from '../assets/joanna.jpg';
+import { site, services, affiliations, speaking, serviceBySlug } from '../data/site';
+const assess = serviceBySlug('assess');
+const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''));
+---
+<Base title="Ethica Group | AI advisory for boards and executives">
+  <section class="hero grain">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal>Independent AI advisory · Regulated firms</p>
+        <h1 data-reveal style="--d:.05s">Adopt and scale AI with <em>clear accountability</em></h1>
+        <p class="lede" data-reveal style="--d:.12s">Turning AI ambition into business value takes clear choices about where to use AI, who owns delivery and what needs to change across the organisation.</p>
+        <p class="lede muted-lede" data-reveal style="--d:.18s">Ethica advises boards and executive teams in regulated firms on which AI opportunities to pursue, how to put them into practice and how to maintain effective oversight as they scale.</p>
+        <div class="actions" data-reveal style="--d:.24s">
+          <a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a>
+          <a class="link" href="#journey">Find your starting point <Arrow /></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <Hex />
+        <img class="hero-mark" src="/ethica-icon.svg" alt="" width="120" height="120" />
+      </div>
+    </div>
+    <div class="wrap proof" data-reveal style="--d:.3s">
+      <div><span class="big">20</span><span>years in global banking</span></div>
+      <div><span class="big">PhD</span><span>Enterprise Risk Management</span></div>
+      <div><span class="big">3</span><span>engagements, one for each stage of adoption</span></div>
+    </div>
+  </section>
+
+  <section class="journey section on-paper" id="journey">
+    <div class="wrap">
+      <div class="journey-head">
+        <p class="eyebrow" data-reveal>Choose your engagement</p>
+        <h2 data-reveal style="--d:.05s">Where are you on your AI journey?</h2>
+      </div>
+      <ol class="stages">
+        {services.map((s, i) => (
+          <li data-reveal style={`--d:${0.08 * i}s`}>
+            <a class="stage" href={`/services/${s.slug}/`}>
+              <span class="stage-top"><span class="stage-num">{s.num}</span><span class="stage-node" aria-hidden="true"></span></span>
+              <h3>{s.stage}</h3>
+              <p>{s.stageAsk}</p>
+              <span class="stage-foot">
+                <span class="stage-verb">{s.verb}</span>
+                <span class="stage-name">{s.name}</span>
+                <Arrow />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="review section grain">
+    <div class="wrap review-grid">
+      <div data-reveal>
+        <p class="eyebrow"><span class="num">01</span> Start here</p>
+        <h2>Executive Authority Review</h2>
+        <p class="lede">Decide where to use AI and what needs to be in place before you proceed.</p>
+        <div class="actions"><a class="btn" href="/services/assess/">Explore the four-week review <Arrow /></a></div>
+      </div>
+      <div class="review-card" data-reveal style="--d:.1s">
+        <div class="weeks"><span>4</span><small>weeks to a<br />board briefing</small></div>
+        <ul>
+          {assess.deliverables.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="about section on-paper">
+    <div class="wrap about-grid">
+      <figure class="portrait" data-reveal>
+        <Image src={joanna} alt="Dr Joanna Michalska" widths={[360, 560, 820]} sizes="(max-width: 760px) 80vw, 30vw" />
+        <figcaption>Dr Joanna Michalska<span>Founder</span></figcaption>
+      </figure>
+      <div data-reveal style="--d:.08s">
+        <p class="eyebrow">About Ethica</p>
+        <h2>Two decades inside regulated finance</h2>
+        <p class="lede">Dr Joanna Michalska founded Ethica and advises boards and executive teams in regulated firms on what needs to change to turn AI plans into business value.</p>
+        <p>She has 20 years of experience in global banking, where she led complex transformation across jurisdictions and business functions, and holds a PhD in Enterprise Risk Management.</p>
+        <div class="actions">
+          <a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a>
+          <a class="link" href="/about/">About Joanna <Arrow /></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap logos" data-reveal>
+      <p class="logos-label">Professional and academic background</p>
+      <ul>
+        {affiliations.map((a) => (
+          <li><a href={a.href} title={a.name}><img src={a.src} alt={a.name} loading="lazy" class={a.mono ? 'mono' : ''} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="stage-strip" aria-label="Recent speaking">
+    <div class="wrap strip-head">
+      <p class="eyebrow">On stage</p>
+      <a class="link" href="/about/#speaking">Speaking &amp; podcasts <Arrow /></a>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        {[...venues, ...venues].map((v) => <span>{v}<i>◆</i></span>)}
+      </div>
+    </div>
+    <ul class="sr-only">{venues.map((v) => <li>{v}</li>)}</ul>
+  </section>
+
+  <CtaBand secondary={{ href: '/services/', label: 'Compare services' }} />
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding-top: clamp(3rem, 7vw, 6rem); }
+  .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70rem 40rem at 85% 70%, rgb(201 162 91 / 0.17), transparent 60%), radial-gradient(40rem 30rem at -10% -10%, rgb(201 162 91 / 0.06), transparent 70%); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: 2rem; }
+  .hero h1 { max-width: 11.5em; }
+  .muted-lede { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.1rem); }
+  .hero-art { position: relative; aspect-ratio: 1; max-width: 34rem; justify-self: end; width: 100%; }
+  .hero-art :global(.hex) { width: 100%; height: 100%; animation: spin 140s linear infinite; }
+  .hero-mark { position: absolute; inset: 0; margin: auto; width: 24%; height: auto; filter: drop-shadow(0 0 40px rgb(201 162 91 / 0.45)); animation: rise 1.6s var(--ease) 0.6s both; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes rise { from { opacity: 0; transform: scale(0.85); } }
+  .proof { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); }
+  .proof > div { display: flex; align-items: baseline; gap: 1rem; padding: 1.75rem 1.5rem 2.25rem 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
+  .proof > div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+  .proof .big { font: 600 clamp(1.8rem, 3vw, 2.4rem)/1 var(--serif); color: var(--champagne); flex: none; }
+
+  .journey-head { display: flex; flex-direction: column; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .journey h2 { max-width: 14em; }
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; position: relative; }
+  .stages::before { content: ''; position: absolute; top: 1.35rem; left: 0; right: 0; height: 1px; background: var(--paper-line); }
+  .stage { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0 2rem 2.25rem 0; text-decoration: none; }
+  .stages li + li .stage { padding-left: 2rem; border-left: 1px solid var(--paper-line); }
+  .stage-top { display: flex; align-items: center; gap: 1rem; height: 2.7rem; margin-bottom: 1.75rem; }
+  .stage-num { font: 600 0.85rem/1 var(--serif); letter-spacing: 0.1em; color: var(--bronze); background: var(--paper); padding-right: 0.75rem; position: relative; }
+  .stage-node { width: 0.7rem; height: 0.7rem; transform: rotate(45deg); border: 1px solid var(--bronze); background: var(--paper); position: relative; transition: background 0.35s var(--ease), transform 0.5s var(--ease); }
+  .stage:hover .stage-node { background: var(--bronze); transform: rotate(225deg); }
+  .stage h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); color: #15120e; }
+  .stage p { color: #4f463b; flex: 1; }
+  .stage-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.2rem 1rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--paper-line); color: var(--bronze); }
+  .stage-verb { grid-column: 1; font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; }
+  .stage-name { grid-column: 1; font: 600 1.05rem/1.35 var(--serif); color: #2a2219; }
+  .stage-foot :global(.arrow) { grid-column: 2; grid-row: 1 / 3; transition: transform 0.35s var(--ease); }
+  .stage:hover .stage-foot :global(.arrow) { transform: translateX(6px); }
+  .stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--bronze); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+  .stages li + li .stage::after { left: 2rem; }
+  .stage:hover::after { transform: scaleX(1); }
+
+  .review { background: linear-gradient(135deg, #231c12 0%, #0f0d0a 70%); }
+  .review-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .review-card { border: 1px solid var(--line-strong); background: rgb(7 7 8 / 0.45); padding: clamp(1.5rem, 3vw, 2.5rem); position: relative; }
+  .review-card::before { content: ''; position: absolute; top: -1px; left: -1px; width: 4rem; height: 2px; background: var(--gold); }
+  .weeks { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+  .weeks span { font: 600 4.5rem/0.9 var(--serif); color: var(--gold); }
+  .weeks small { font: 600 0.72rem/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--champagne); }
+  .review-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .review-card li { position: relative; padding-left: 1.75rem; color: #dcd6cc; }
+  .review-card li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.5rem; height: 0.5rem; border: 1px solid var(--gold); transform: rotate(45deg); }
+
+  .about-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 7vw, 6.5rem); align-items: center; }
+  .portrait { margin: 0; position: relative; }
+  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; filter: saturate(0.92) contrast(1.02); }
+  .portrait::before { content: ''; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border: 1px solid var(--bronze); opacity: 0.45; z-index: -1; }
+  .portrait { isolation: isolate; }
+  figcaption { display: flex; justify-content: space-between; margin-top: 1rem; font: 600 0.72rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: #2a2219; }
+  figcaption span { color: var(--bronze); }
+  .about h2 { max-width: 13em; }
+  .logos { margin-top: clamp(4rem, 8vw, 6rem); padding-top: 2rem; border-top: 1px solid var(--paper-line); }
+  .logos-label { font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: #6a5f51; margin-bottom: 1.75rem; }
+  .logos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem 2.5rem; align-items: center; }
+  .logos a { display: grid; place-items: center; height: 3.5rem; }
+  .logos img { max-height: 2.75rem; max-width: 100%; width: auto; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: 0.72; transition: filter 0.4s, opacity 0.4s; }
+  .logos img.mono { filter: brightness(0); }
+  .logos a:hover img { filter: none; opacity: 1; }
+  .logos a:hover img.mono { filter: brightness(0); }
+
+  .stage-strip { padding-block: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); overflow: hidden; }
+  .strip-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .strip-head .eyebrow { margin: 0; }
+  .marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .track { display: flex; width: max-content; animation: marquee 50s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .track span { display: inline-flex; align-items: center; gap: 2.5rem; padding-right: 2.5rem; font: 600 clamp(1.4rem, 3vw, 2.4rem)/1.2 var(--serif); color: #d9d2c5; white-space: nowrap; }
+  .track i { font-style: normal; font-size: 0.5em; color: var(--gold); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { position: absolute; right: -30%; top: -5%; width: 85%; opacity: 0.35; z-index: -1; }
+    .hero-copy { position: relative; }
+    .hero-mark { display: none; }
+    .hero-art { opacity: 0.25; }
+    .review-grid, .about-grid { grid-template-columns: 1fr; }
+    .portrait { max-width: 22rem; }
+    .logos ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .stages { grid-template-columns: 1fr; }
+    .stages::before { top: 0; bottom: 0; left: 0.35rem; right: auto; width: 1px; height: auto; }
+    .stage, .stages li + li .stage { padding: 0 0 2.5rem 2.25rem; border-left: 0; }
+    .stage-top { height: auto; margin-bottom: 1rem; }
+    .stage-node { position: absolute; left: 0; top: 0.1rem; }
+    .stage-num { background: none; padding: 0; }
+    .stage::after, .stages li + li .stage::after { left: 2.25rem; }
+    .proof { grid-template-columns: 1fr; }
+    .proof > div, .proof > div + div { padding: 1.1rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>

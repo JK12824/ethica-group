@@ -1,0 +1,75 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <Logo />
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
+      <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main navigation" data-nav>
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn btn--sm" href={site.calendly}>Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(7 7 8 / 0); border-bottom: 1px solid transparent;
+    transition: background 0.4s var(--ease), border-color 0.4s var(--ease), backdrop-filter 0.4s;
+  }
+  .site-header.scrolled, .site-header.open { background: rgb(7 7 8 / 0.82); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5rem; }
+  .nav { display: flex; align-items: center; gap: 2.5rem; }
+  .nav ul { display: flex; gap: 2.25rem; list-style: none; margin: 0; padding: 0; }
+  .nav ul a {
+    position: relative; text-decoration: none; font: 500 0.82rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: #d9d4cc;
+    padding-block: 0.5rem; transition: color 0.3s;
+  }
+  .nav ul a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+  .nav ul a:hover, .nav ul a[aria-current='page'] { color: var(--champagne); }
+  .nav ul a:hover::after, .nav ul a[aria-current='page']::after { transform: scaleX(1); }
+  .menu-btn { display: none; }
+
+  @media (max-width: 760px) {
+    .menu-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 1px solid var(--line-strong); color: var(--champagne); cursor: pointer; }
+    .bars { display: grid; gap: 6px; width: 18px; }
+    .bars i { display: block; height: 1px; background: currentColor; transition: transform 0.35s var(--ease); }
+    .open .bars i:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .open .bars i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+    .nav {
+      position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 1.5rem;
+      padding: 1.5rem var(--gutter) 2rem; background: rgb(7 7 8 / 0.97); border-bottom: 1px solid var(--line);
+      visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0s 0.3s;
+    }
+    .open .nav { visibility: visible; opacity: 1; transform: none; transition: opacity 0.3s, transform 0.3s var(--ease); }
+    .nav ul { flex-direction: column; gap: 0; }
+    .nav ul a { display: block; padding: 1rem 0; font-size: 0.95rem; border-bottom: 1px solid var(--line); }
+    .nav ul a::after { display: none; }
+    .nav .btn { justify-content: center; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  btn.addEventListener('click', () => {
+    const open = header.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('open')) { header.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+  });
+</script>

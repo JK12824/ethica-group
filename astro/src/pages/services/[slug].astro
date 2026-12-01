@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, site, type Service } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service: s } = Astro.props as { service: Service };
+const idx = services.findIndex((x) => x.slug === s.slug);
+const next = services[(idx + 1) % services.length];
+const List = s.ordered ? 'ol' : 'ul';
+---
+<Base title={s.name} description={`${s.name}: ${s.question} ${s.intro}`}>
+  <section class="page-hero grain">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/services/">Services</a><span aria-hidden="true">/</span><span>{s.verb}</span></nav>
+      <p class="eyebrow" data-reveal><span class="num">{s.num}</span> {s.verb} · {s.stage}</p>
+      <h1 data-reveal style="--d:.05s">{s.name}</h1>
+      <div class="detail-grid">
+        <div data-reveal style="--d:.1s">
+          <h2 class="question">{s.question}</h2>
+          <p class="lede">{s.intro}</p>
+          <div class="actions"><a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a></div>
+        </div>
+        <aside class="deliverable" aria-label="What you get" data-reveal style="--d:.16s">
+          <p class="eyebrow">What you get</p>
+          <h3>{s.deliverableTitle}</h3>
+          <ul>{s.deliverables.map((d) => <li>{d}</li>)}</ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-paper process">
+    <div class="wrap">
+      <div class="process-head">
+        <div data-reveal>
+          <p class="eyebrow">The process</p>
+          <h2>{s.processTitle}</h2>
+        </div>
+        <p class="lede" data-reveal style="--d:.08s">{s.processIntro}</p>
+      </div>
+      <List class={`steps ${s.ordered ? 'is-ordered' : 'is-set'}`}>
+        {s.steps.map((step, i) => (
+          <li data-reveal style={`--d:${0.1 * i}s`}>
+            <span class="step-mark" aria-hidden="true">{s.ordered ? `0${i + 1}` : '◆'}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </List>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap next-inner">
+      <a class="link" href="/services/"><span class="back">←</span> Compare services</a>
+      <a class="next-card" href={`/services/${next.slug}/`}>
+        <span class="eyebrow">{idx === services.length - 1 ? 'Back to the start' : 'Next stage'} · {next.verb}</span>
+        <span class="next-name">{next.name} <Arrow /></span>
+      </a>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .crumbs { display: flex; gap: 0.6rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2.5rem; }
+  .crumbs a { text-decoration: none; color: var(--champagne); }
+  .crumbs a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); max-width: 15em; }
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(2rem, 4vw, 3rem); align-items: start; }
+  .question { font-size: clamp(1.35rem, 2.6vw, 2rem); color: var(--gold); max-width: 22em; }
+  .deliverable { position: relative; padding: clamp(1.5rem, 3vw, 2.5rem); background: rgb(21 21 24 / 0.75); border: 1px solid var(--line-strong); }
+  .deliverable::before { content: ''; position: absolute; top: -1px; left: -1px; right: -1px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+  .deliverable h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); color: var(--champagne); }
+  .deliverable ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0; }
+  .deliverable li { padding: 0.9rem 0 0.9rem 1.75rem; border-top: 1px solid var(--line); position: relative; color: #dcd6cc; }
+  .deliverable li::before { content: ''; position: absolute; left: 0.1rem; top: 1.45rem; width: 0.45rem; height: 0.45rem; border: 1px solid var(--gold); transform: rotate(45deg); }
+
+  .process-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .process-head h2 { margin: 0; color: #15120e; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: s; position: relative; }
+  .steps li { position: relative; padding: 2rem 2rem 0 0; border-top: 1px solid var(--paper-line); }
+  .steps li + li { padding-left: 2rem; border-left: 1px solid var(--paper-line); }
+  .is-ordered li:not(:last-child)::after {
+    content: ''; position: absolute; top: -5px; right: -5px; width: 9px; height: 9px; border-top: 1px solid var(--bronze); border-right: 1px solid var(--bronze); transform: rotate(45deg); background: var(--paper);
+  }
+  .step-mark { display: block; font: 600 2.6rem/1 var(--serif); color: var(--bronze); margin-bottom: 1.25rem; }
+  .is-set .step-mark { font-size: 1rem; }
+  .steps h3 { color: #15120e; font-size: 1.35rem; }
+  .steps p { color: #4f463b; }
+
+  .next { border-bottom: 1px solid var(--line); }
+  .next-inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding-block: 2.5rem; }
+  .back { font-size: 1rem; }
+  .next-card { text-decoration: none; text-align: right; display: grid; gap: 0.5rem; }
+  .next-card .eyebrow { margin: 0; justify-content: flex-end; }
+  .next-name { display: inline-flex; align-items: center; gap: 0.8rem; justify-content: flex-end; font: 600 clamp(1.2rem, 2.4vw, 1.7rem)/1.2 var(--serif); color: var(--champagne); }
+  .next-card:hover .next-name { color: var(--gold); }
+  .next-card :global(.arrow) { transition: transform 0.35s var(--ease); }
+  .next-card:hover :global(.arrow) { transform: translateX(6px); }
+
+  @media (max-width: 820px) {
+    .detail-grid, .process-head, .steps { grid-template-columns: 1fr; }
+    .steps li, .steps li + li { padding: 1.75rem 0 1.75rem; border-left: 0; }
+    .is-ordered li:not(:last-child)::after { display: none; }
+    .next-card { text-align: left; }
+    .next-card .eyebrow, .next-name { justify-content: flex-start; }
+  }
+</style>
