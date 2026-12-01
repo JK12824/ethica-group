@@ -8,6 +8,7 @@ const topics = [
   { id: 'accountability', label: 'Accountability' },
   { id: 'decision-architecture', label: 'Decision architecture' },
   { id: 'intervention-readiness', label: 'Intervention readiness' },
+  { id: 'leadership-and-culture', label: 'Leadership and culture' },
 ];
 const assess = serviceBySlug('assess');
 ---
@@ -15,9 +16,10 @@ const assess = serviceBySlug('assess');
   <section class="page-hero grain">
     <div class="wrap r-hero">
       <div>
-        <p class="eyebrow" data-reveal>Research</p>
+        <p class="eyebrow" data-reveal>Current research</p>
         <h1 data-reveal style="--d:.05s">Accountability for AI, <em>in practice</em></h1>
         <p class="lede" data-reveal style="--d:.1s">I study how organisations put accountability for AI into practice and what changes when AI agents can act on their own.</p>
+        <p data-reveal>These are active research projects, with papers in development or being submitted.</p>
       </div>
       <div class="r-art" aria-hidden="true"><Hex /></div>
     </div>
@@ -79,15 +81,23 @@ const assess = serviceBySlug('assess');
     </div>
   </section>
 
-  <section class="section current grain" id="research-collaboration" aria-labelledby="culture-title">
+  <section class="section current grain" id="leadership-and-culture" aria-labelledby="culture-title">
     <div class="wrap cur-grid">
       <div data-reveal>
-        <p class="eyebrow">Current research</p>
-        <h2 id="culture-title">Measuring the culture that makes accountability work</h2>
+        <p class="eyebrow"><span class="num">05</span> Leadership and culture</p>
+        <h2 id="culture-title">How can leaders measure and strengthen the behaviours that support accountability?</h2>
       </div>
       <div data-reveal style="--d:.08s">
-        <p class="lede">Building on my PhD research, I’m exploring which dimensions of leadership capability contribute to high-quality decisions and how leaders can measure and strengthen the behaviours that support accountability. Can people challenge a decision, raise a concern under pressure and act when their role requires it?</p>
-        <p>If you’re researching or testing a similar question in your organisation, I’d like to hear from you.</p>
+        <p class="lede">Building on my PhD research, I’m exploring which dimensions of leadership capability contribute to high-quality decisions. Can people challenge a decision, raise a concern under pressure and act when their role requires it?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research-collaboration" aria-labelledby="collaboration-title">
+    <div class="wrap cur-grid">
+      <h2 id="collaboration-title" data-reveal>Collaborate on research</h2>
+      <div data-reveal>
+        <p>If you’re researching any of these topics or testing them in your organisation, I’d like to hear from you.</p>
         <div class="actions"><a class="btn" href={`mailto:${site.email}?subject=Research%20collaboration`}>Discuss a research collaboration <Arrow /></a></div>
       </div>
     </div>
@@ -97,7 +107,7 @@ const assess = serviceBySlug('assess');
 <style>
   .r-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.6fr); gap: 2rem; align-items: center; }
   .r-art { opacity: 0.55; max-width: 18rem; justify-self: end; width: 100%; }
-  .topics { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line-strong); }
+  .topics { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line-strong); }
   .topics a { display: flex; align-items: center; gap: 0.85rem; padding: 1.25rem 1rem 0 0; text-decoration: none; font: 500 0.95rem/1.3 var(--sans); color: var(--text); transition: color 0.3s; }
   .topics a + a { padding-left: 1rem; border-left: 1px solid var(--line); }
   .topics .n { font: 600 0.8rem/1 var(--serif); color: var(--gold); }
