@@ -63,11 +63,11 @@ const assess = serviceBySlug('assess');
     <div class="wrap ir">
       <div data-reveal>
         <p class="eyebrow"><span class="num">04</span> Intervention readiness</p>
-        <h2 id="intervention-title">Can the people overseeing AI intervene in time?</h2>
+        <h2 id="intervention-title">Can people intervene in time?</h2>
         <p class="partner">Research in collaboration with <a href="https://intervene.uk/">Intervene</a></p>
       </div>
       <div data-reveal style="--d:.08s">
-        <p class="lede">Together, we examine whether people overseeing AI can recognise a problem, make a decision and intervene in time. The focus is on what people can actually do when an AI system or agent is already acting.</p>
+        <p class="lede">We examine whether people overseeing AI can recognise a problem, decide what to do and act while the system is running.</p>
         <ol class="chain" aria-label="Intervention sequence">
           <li><span>Recognise</span> a problem</li>
           <li><span>Decide</span> what to do</li>
@@ -85,19 +85,19 @@ const assess = serviceBySlug('assess');
     <div class="wrap cur-grid">
       <div data-reveal>
         <p class="eyebrow"><span class="num">05</span> Leadership and culture</p>
-        <h2 id="culture-title">How can leaders measure and strengthen the behaviours that support accountability?</h2>
+        <h2 id="culture-title">How does the CRO role need to evolve for AI?</h2>
       </div>
       <div data-reveal style="--d:.08s">
-        <p class="lede">Building on my PhD research, I’m exploring which dimensions of leadership capability contribute to high-quality decisions. Can people challenge a decision, raise a concern under pressure and act when their role requires it?</p>
+        <p class="lede">Building on my PhD research, I’m exploring how chief risk officers should shape decisions about where to use AI, what to delegate and when to intervene. I study which capabilities and behaviours, from inviting early challenge to acting on concerns under pressure, help CROs improve decision quality and strengthen accountability.</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="research-collaboration" aria-labelledby="collaboration-title">
+  <section class="section on-paper" id="research-collaboration" aria-labelledby="collaboration-title">
     <div class="wrap cur-grid">
       <h2 id="collaboration-title" data-reveal>Collaborate on research</h2>
       <div data-reveal>
-        <p>If you’re researching any of these topics or testing them in your organisation, I’d like to hear from you.</p>
+        <p>If you’re working on any of these questions, I’d like to hear from you.</p>
         <div class="actions"><a class="btn" href={`mailto:${site.email}?subject=Research%20collaboration`}>Discuss a research collaboration <Arrow /></a></div>
       </div>
     </div>
@@ -145,7 +145,7 @@ const assess = serviceBySlug('assess');
 
   .current { background: linear-gradient(135deg, #1d170f, #0a0908 65%); overflow: hidden; }
   .cur-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
-  .cur-grid p:not(.lede):not(.eyebrow) { color: var(--muted); }
+  #research-collaboration p { color: #4f463b; }
 
   @media (max-width: 860px) {
     .r-hero { grid-template-columns: 1fr; }

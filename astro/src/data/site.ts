@@ -192,11 +192,11 @@ export const research = [
   {
     id: 'authority',
     label: 'Authority',
-    question: 'Who can decide and who can step in?',
+    question: 'Who has the authority to act?',
     items: [
       {
         title: 'Responsibility without authority',
-        body: 'Accountability for an AI decision can sit with someone who lacks the power to act. This work examines how decision rights and organisational culture can create or reinforce that gap.',
+        body: 'I examine how decision rights and organisational culture can leave people accountable for AI decisions they have little power to influence.',
       },
     ],
     service: 'assess',
@@ -204,11 +204,11 @@ export const research = [
   {
     id: 'accountability',
     label: 'Accountability',
-    question: 'Who answers when an AI decision harms someone?',
+    question: 'Who answers to the people affected?',
     items: [
       {
         title: 'Who answers to the people affected?',
-        body: 'This work looks at who answers when an algorithmic decision harms a customer, and why responsibility can become unclear when decisions span teams, suppliers and AI systems.',
+        body: 'I study how responsibility is determined when an AI decision harms a customer and teams, suppliers and systems all play a part.',
       },
     ],
     service: 'advise',
@@ -216,15 +216,15 @@ export const research = [
   {
     id: 'decision-architecture',
     label: 'Decision architecture',
-    question: 'How does what risk teams see reach the people who can act?',
+    question: 'Can leaders act on what risk teams see?',
     items: [
       {
         title: 'Decision architecture',
-        body: 'This work examines how decision rights and access to information need to fit together so executives can act on what risk teams see.',
+        body: 'I examine how decision rights and access to information help executives act on emerging risks.',
       },
       {
         title: 'Three-layer architecture',
-        body: 'The framework sets out what needs to align at board, executive and risk-culture levels for oversight to work.',
+        body: 'My three-layer framework examines how board oversight, executive authority and risk culture work together.',
       },
     ],
     service: 'architect',
