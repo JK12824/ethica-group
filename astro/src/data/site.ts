@@ -61,22 +61,22 @@ export const services: Service[] = [
     summaryHeading: 'Choose where AI could add the most value',
     summary:
       'You have ideas for using AI and want to decide which opportunity to pursue first. Over four weeks, we weigh those opportunities against business value, risk and readiness.',
-    leaveWithLead: 'You leave with',
-    leaveWith: 'a board briefing on what to pursue, what needs to be in place and who needs to decide.',
-    deliverableTitle: 'A board briefing in four weeks',
+    leaveWithLead: 'What you get',
+    leaveWith: 'An executive brief on what to pursue first, why it’s worth pursuing and what needs to be in place.',
+    deliverableTitle: 'An executive brief in four weeks',
     deliverables: [
-      'A prioritised view of which AI uses to pursue or defer.',
-      'The ownership and oversight each priority needs before it proceeds.',
-      'A board briefing on what to address first and who needs to decide.',
+      'A recommendation on what to pursue first and why.',
+      'The trade-offs, risks and measures of success.',
+      'What needs to be in place and who needs to decide.',
     ],
     processTitle: 'How the review works',
-    processIntro:
-      'We assess proposed uses against business value, risk and organisational readiness. Where AI is already in use, we also look at who makes decisions today and where ownership or oversight could improve.',
+    processIntro: 'We start with the business problem and compare your options before recommending where to start.',
     ordered: true,
     steps: [
-      { title: 'Review AI opportunities', body: 'Weigh business value, risk and readiness.' },
-      { title: 'Agree priorities', body: 'Identify which uses to pursue and what must be in place.' },
-      { title: 'Brief the board', body: 'Set out the decisions, owners and next steps.' },
+      { title: 'Problem', body: 'Define the problem and what success looks like.' },
+      { title: 'Strategy', body: 'Check how it fits your priorities.' },
+      { title: 'Value and risk', body: 'Compare the benefits and risks of each option.' },
+      { title: 'Readiness', body: 'Agree what you need in place and who decides.' },
     ],
   },
   {

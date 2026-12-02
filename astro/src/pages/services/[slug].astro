@@ -42,7 +42,7 @@ const List = s.ordered ? 'ol' : 'ul';
         </div>
         <p class="lede" data-reveal style="--d:.08s">{s.processIntro}</p>
       </div>
-      <List class={`steps ${s.ordered ? 'is-ordered' : 'is-set'}`}>
+      <List class={`steps ${s.ordered ? 'is-ordered' : 'is-set'}${s.slug === 'assess' ? ' assess-steps' : ''}`}>
         {s.steps.map((step, i) => (
           <li data-reveal style={`--d:${0.1 * i}s`}>
             <span class="step-mark" aria-hidden="true">{s.ordered ? `0${i + 1}` : '◆'}</span>
@@ -84,6 +84,9 @@ const List = s.ordered ? 'ol' : 'ul';
   .process-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .process-head h2 { margin: 0; color: #15120e; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: s; position: relative; }
+  @media (min-width: 861px) {
+    .assess-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   .steps li { position: relative; padding: 2rem 2rem 0 0; border-top: 1px solid var(--paper-line); }
   .steps li + li { padding-left: 2rem; border-left: 1px solid var(--paper-line); }
   .is-ordered li:not(:last-child)::after {
