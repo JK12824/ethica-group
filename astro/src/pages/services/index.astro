@@ -1,9 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import joanna from '../../assets/joanna.jpg';
 import { site, services } from '../../data/site';
 ---
 <Base title="Services" >
@@ -15,9 +13,6 @@ import { site, services } from '../../data/site';
         <p class="lede" data-reveal style="--d:.1s">Ethica is an independent advisory for boards and executive teams in regulated firms.</p>
         <p data-reveal style="--d:.16s">We help you decide what needs to change, put governance and accountability to work, and maintain effective oversight as your organisation grows and adopts new technology.</p>
         <div class="actions" data-reveal style="--d:.2s"><a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a></div>
-      </div>
-      <div class="portrait" data-reveal style="--d:.1s">
-        <Image src={joanna} alt="Dr Joanna Michalska" widths={[320, 480, 720]} sizes="(max-width: 820px) 60vw, 26vw" loading="eager" />
       </div>
     </div>
   </section>
@@ -51,13 +46,8 @@ import { site, services } from '../../data/site';
 </Base>
 
 <style>
-  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr); gap: clamp(2rem, 7vw, 6rem); align-items: end; }
+  .intro-grid > div { max-width: 52rem; }
   h1 { max-width: 13em; font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
-  .founder { margin: 2.5rem 0 0; padding: 0 0 0 1.5rem; border-left: 1px solid var(--gold); max-width: 38rem; }
-  .founder p { font-size: 1.02rem; color: #d4cec4; }
-  .founder footer { margin-top: 1rem; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
-  .founder strong { display: block; color: var(--champagne); letter-spacing: 0.12em; margin-bottom: 0.2rem; }
-  .portrait :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; }
   .index-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line-strong); }
   .index-head .eyebrow { margin: 0; }
   .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.75rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); position: relative; }
@@ -72,7 +62,6 @@ import { site, services } from '../../data/site';
   .leave { padding: 1.1rem 1.25rem; background: var(--ink-3); border-left: 2px solid var(--gold); margin-block: 1.5rem 1.75rem; }
   .leave strong { color: var(--gold); }
   @media (max-width: 820px) {
-    .intro-grid, .row { grid-template-columns: 1fr; }
-    .portrait { max-width: 18rem; order: -1; }
+    .row { grid-template-columns: 1fr; }
   }
 </style>
