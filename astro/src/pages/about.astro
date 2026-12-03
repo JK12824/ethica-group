@@ -5,6 +5,17 @@ import Arrow from '../components/Arrow.astro';
 import AppearanceCard from '../components/AppearanceCard.astro';
 import joanna from '../assets/joanna.jpg';
 import { site, principles, speaking, podcasts } from '../data/site';
+
+const regulatoryStrips = [
+  {
+    label: 'Regulators',
+    items: ['PRA', 'FCA', 'BaFin', 'CSSF', 'ECB', 'ESMA', 'FINRA', 'SEC', 'Federal Reserve', 'Reserve Bank of India', 'Bank Negara Malaysia', 'Monetary Authority of Singapore', 'People’s Bank of China', 'AUSTRAC', 'OJK'],
+  },
+  {
+    label: 'Regulation, standards and frameworks',
+    items: ['COSO ERM', 'ISO 31000', 'Basel III/IV', 'CPMI–IOSCO PFMI', 'MiFID II', 'SOX', 'DORA', 'ISO/IEC 27001', 'EU AI Act', 'ISO/IEC 42001', 'NIST AI RMF'],
+  },
+];
 ---
 <Base title="About Dr Joanna Michalska" description="Meet Dr Joanna Michalska, founder of Ethica, executive advisor, speaker and researcher.">
   <section class="page-hero grain">
@@ -53,31 +64,22 @@ import { site, principles, speaking, podcasts } from '../data/site';
     </div>
   </section>
 
-  <section class="regulatory-banner" id="regulatory-heading" aria-label="Regulatory experience and AI frameworks">
-    <div class="wrap regulatory-grid">
-      <div class="regulatory-item">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" />
-        </svg>
-        <div>
-          <h2 class="eyebrow">Regulatory experience</h2>
-          <p class="regulatory-stat"><strong>100+</strong> jurisdictions</p>
-          <p class="regulatory-markets">UK · EU · US</p>
+  <section class="regulatory-banner" id="regulatory-heading" aria-labelledby="regulatory-title">
+    <div class="wrap">
+      <h2 id="regulatory-title">Regulatory experience</h2>
+      <p>I’ve led regulatory work at country and state level across the UK, EU, US, Canada, Asia-Pacific and MENA. The global payments regulatory function I built covered <strong>100+ jurisdictions</strong>.</p>
+      <label class="motion-control"><input type="checkbox" /> Show both lists without movement</label>
+      {regulatoryStrips.map(({ label, items }) => (
+        <div class="regulatory-strip">
+          <h3 class="eyebrow">{label}</h3>
+          <div class="regulatory-window">
+            <div class="regulatory-track">
+              <ul>{items.map((item) => <li>{item}<span aria-hidden="true">◆</span></li>)}</ul>
+              <ul aria-hidden="true">{items.map((item) => <li>{item}<span>◆</span></li>)}</ul>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="regulatory-item">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" />
-        </svg>
-        <div>
-          <h2 class="eyebrow">AI regulation and frameworks</h2>
-          <ul>
-            <li>EU AI Act</li>
-            <li>ISO/IEC 42001</li>
-            <li>NIST AI Risk Management Framework</li>
-          </ul>
-        </div>
-      </div>
+      ))}
     </div>
   </section>
 
@@ -126,19 +128,30 @@ import { site, principles, speaking, podcasts } from '../data/site';
 </Base>
 
 <style>
-  .regulatory-banner { padding-block: clamp(1.75rem, 4vw, 3rem); background: var(--ink-3); border-block: 1px solid var(--line); }
-  .regulatory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 4rem); }
-  .regulatory-item { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
-  .regulatory-item + .regulatory-item { border-left: 1px solid var(--line); padding-left: clamp(2rem, 5vw, 4rem); }
-  .regulatory-item svg { color: var(--gold); }
-  .regulatory-item .eyebrow { margin: 0 0 0.65rem; }
-  .regulatory-stat { margin: 0; color: var(--champagne); font: 600 clamp(1.35rem, 3vw, 2rem)/1.2 var(--serif); }
-  .regulatory-stat strong { color: var(--gold); }
-  .regulatory-markets { margin: 0.45rem 0 0; color: var(--muted); }
-  .regulatory-item ul { list-style: none; padding: 0; margin: 0; color: #d4cec4; }
+  .regulatory-banner { padding-block: clamp(2rem, 5vw, 4rem); background: var(--ink-3); border-block: 1px solid var(--line); }
+  .regulatory-banner p { max-width: 48rem; }
+  .regulatory-banner strong { color: var(--champagne); }
+  .motion-control { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); margin: 0.25rem 0 1rem; }
+  .regulatory-strip { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr); align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding-block: 0.9rem; }
+  .regulatory-strip h3 { margin: 0; }
+  .regulatory-window { overflow: hidden; }
+  .regulatory-track { display: flex; width: max-content; animation: regulatory-scroll 64s linear infinite; }
+  .regulatory-track ul { list-style: none; display: flex; margin: 0; padding: 0; color: var(--champagne); }
+  .regulatory-track li { display: flex; align-items: center; gap: 1.25rem; margin-right: 1.25rem; }
+  .regulatory-track li span { color: var(--gold); font-size: 0.55rem; }
+  .regulatory-window:hover .regulatory-track { animation-play-state: paused; }
+  .motion-control:has(:checked) ~ .regulatory-strip .regulatory-track { width: auto; animation: none; }
+  .motion-control:has(:checked) ~ .regulatory-strip ul { flex-wrap: wrap; row-gap: 0.5rem; }
+  .motion-control:has(:checked) ~ .regulatory-strip ul[aria-hidden] { display: none; }
+  @keyframes regulatory-scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-control { display: none; }
+    .regulatory-track { width: auto; animation: none; }
+    .regulatory-track ul { flex-wrap: wrap; row-gap: 0.5rem; }
+    .regulatory-track ul[aria-hidden] { display: none; }
+  }
   @media (max-width: 680px) {
-    .regulatory-grid { grid-template-columns: 1fr; }
-    .regulatory-item + .regulatory-item { border-left: 0; border-top: 1px solid var(--line); padding: 1.5rem 0 0; }
+    .regulatory-strip { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); gap: clamp(2rem, 7vw, 6rem); align-items: center; }
   .name { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
