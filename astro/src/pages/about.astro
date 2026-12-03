@@ -53,19 +53,31 @@ import { site, principles, speaking, podcasts } from '../data/site';
     </div>
   </section>
 
-  <section class="regulatory-banner" aria-labelledby="regulatory-heading">
-    <div class="wrap bg-grid">
-      <h2 class="eyebrow" id="regulatory-heading">Regulation and frameworks</h2>
-      <dl>
+  <section class="regulatory-banner" id="regulatory-heading" aria-label="Regulatory experience and AI frameworks">
+    <div class="wrap regulatory-grid">
+      <div class="regulatory-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" />
+        </svg>
         <div>
-          <dt>Regulatory jurisdictions</dt>
-          <dd>UK, EU and US, with global regulatory responsibilities spanning more than 100 jurisdictions.</dd>
+          <h2 class="eyebrow">Regulatory experience</h2>
+          <p class="regulatory-stat"><strong>100+</strong> jurisdictions</p>
+          <p class="regulatory-markets">UK · EU · US</p>
         </div>
+      </div>
+      <div class="regulatory-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" />
+        </svg>
         <div>
-          <dt>AI regulation, standards and guidance</dt>
-          <dd>EU AI Act, ISO/IEC 42001 and NIST AI Risk Management Framework.</dd>
+          <h2 class="eyebrow">AI regulation and frameworks</h2>
+          <ul>
+            <li>EU AI Act</li>
+            <li>ISO/IEC 42001</li>
+            <li>NIST AI Risk Management Framework</li>
+          </ul>
         </div>
-      </dl>
+      </div>
     </div>
   </section>
 
@@ -115,14 +127,19 @@ import { site, principles, speaking, podcasts } from '../data/site';
 
 <style>
   .regulatory-banner { padding-block: clamp(1.75rem, 4vw, 3rem); background: var(--ink-3); border-block: 1px solid var(--line); }
-  .regulatory-banner h2, .regulatory-banner dl, .regulatory-banner dd { margin: 0; }
-  .regulatory-banner dl { display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .regulatory-banner dt { color: var(--champagne); font-weight: 600; margin-bottom: 0.35rem; }
-  .regulatory-banner dd { color: #d4cec4; }
-  @media (max-width: 560px) {
-    .regulatory-banner dl { grid-template-columns: 1fr; }
+  .regulatory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 4rem); }
+  .regulatory-item { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+  .regulatory-item + .regulatory-item { border-left: 1px solid var(--line); padding-left: clamp(2rem, 5vw, 4rem); }
+  .regulatory-item svg { color: var(--gold); }
+  .regulatory-item .eyebrow { margin: 0 0 0.65rem; }
+  .regulatory-stat { margin: 0; color: var(--champagne); font: 600 clamp(1.35rem, 3vw, 2rem)/1.2 var(--serif); }
+  .regulatory-stat strong { color: var(--gold); }
+  .regulatory-markets { margin: 0.45rem 0 0; color: var(--muted); }
+  .regulatory-item ul { list-style: none; padding: 0; margin: 0; color: #d4cec4; }
+  @media (max-width: 680px) {
+    .regulatory-grid { grid-template-columns: 1fr; }
+    .regulatory-item + .regulatory-item { border-left: 0; border-top: 1px solid var(--line); padding: 1.5rem 0 0; }
   }
-
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); gap: clamp(2rem, 7vw, 6rem); align-items: center; }
   .name { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
   .name h1 { margin: 0; }
