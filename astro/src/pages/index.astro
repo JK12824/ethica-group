@@ -89,7 +89,7 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
       </figure>
       <div data-reveal style="--d:.08s">
         <p class="eyebrow">About Ethica</p>
-        <h2>Two decades inside regulated finance</h2>
+        <h2>Two decades in international banking</h2>
         <p class="lede">Dr Joanna Michalska founded Ethica and advises boards and executive teams in regulated firms on what needs to change to turn AI plans into business value.</p>
         <p>She has 20 years of experience in global banking, where she led complex transformation across jurisdictions and business functions, and holds a PhD in Enterprise Risk Management.</p>
         <div class="actions">
@@ -102,7 +102,7 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
       <p class="logos-label">Professional and academic background</p>
       <ul>
         {affiliations.map((a) => (
-          <li><a href={a.href} title={a.name}><img src={a.src} alt={a.name} loading="lazy" class={a.mono ? 'mono' : ''} /></a></li>
+          <li><a href={a.href} title={a.name}><img src={a.name === 'HSBC' ? '/assets/affiliations/hsbc-on-light.svg' : a.src} alt={a.name} loading="lazy" /></a></li>
         ))}
       </ul>
     </div>
@@ -180,12 +180,9 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
   .about h2 { max-width: 13em; }
   .logos { margin-top: clamp(4rem, 8vw, 6rem); padding-top: 2rem; border-top: 1px solid var(--paper-line); }
   .logos-label { font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: #6a5f51; margin-bottom: 1.75rem; }
-  .logos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem 2.5rem; align-items: center; }
-  .logos a { display: grid; place-items: center; height: 3.5rem; }
-  .logos img { max-height: 2.75rem; max-width: 100%; width: auto; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: 0.72; transition: filter 0.4s, opacity 0.4s; }
-  .logos img.mono { filter: brightness(0); }
-  .logos a:hover img { filter: none; opacity: 1; }
-  .logos a:hover img.mono { filter: brightness(0); }
+  .logos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem clamp(0.75rem, 3vw, 2rem); align-items: center; }
+  .logos a { display: grid; place-items: center; height: 4.75rem; }
+  .logos img { max-height: 4rem; max-width: 100%; width: auto; object-fit: contain; }
 
   .stage-strip { padding-block: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); overflow: hidden; }
   .strip-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
