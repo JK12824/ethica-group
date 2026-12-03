@@ -7,8 +7,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
-interface Props { title: string; description?: string; bodyClass?: string }
-const { title, description = site.description, bodyClass } = Astro.props;
+interface Props { title: string; description?: string; bodyClass?: string; showFooterBooking?: boolean }
+const { title, description = site.description, bodyClass, showFooterBooking = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title.includes('Ethica') ? title : `${title} | Ethica Group`;
 const jsonLd = {
@@ -46,7 +46,7 @@ const jsonLd = {
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer showBooking={showFooterBooking} />
     <script>
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {

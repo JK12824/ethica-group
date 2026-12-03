@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hex from '../components/Hex.astro';
 import Arrow from '../components/Arrow.astro';
-import CtaBand from '../components/CtaBand.astro';
 import joanna from '../assets/joanna.jpg';
 import { site, services, affiliations, speaking } from '../data/site';
 const homeJourney = [
@@ -13,7 +12,7 @@ const homeJourney = [
 ];
 const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''));
 ---
-<Base title="Ethica Group | Independent advisory for boards and executives">
+<Base title="Ethica Group | Independent advisory for boards and executives" showFooterBooking={false}>
   <section class="hero grain">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -21,19 +20,11 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
         <h1 data-reveal style="--d:.05s">Decide where AI can add value. Adopt and scale <em>with accountability.</em></h1>
         <p class="lede" data-reveal style="--d:.12s">Turning AI ambition into business value takes clear choices about where to use AI, who owns delivery and what needs to change across the organisation.</p>
         <p class="lede muted-lede" data-reveal style="--d:.18s">Ethica advises boards and executive teams in regulated firms on which AI opportunities to prioritise, how to put them into practice and how to maintain effective oversight as they scale.</p>
-        <div class="actions" data-reveal style="--d:.24s">
-          <a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a>
-          <a class="link" href="#journey">Find your starting point <Arrow /></a>
-        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <Hex />
         <img class="hero-mark" src="/ethica-icon.svg" alt="" width="120" height="120" />
       </div>
-    </div>
-    <div class="wrap proof" data-reveal style="--d:.3s">
-      <div><span class="big">20</span><span>years in global banking</span></div>
-      <div><span class="big">PhD</span><span>Enterprise Risk Management</span></div>
     </div>
   </section>
 
@@ -90,19 +81,23 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
       <div data-reveal style="--d:.08s">
         <p class="eyebrow">About Ethica</p>
         <h2>Two decades in international banking</h2>
-        <p class="lede">Dr Joanna Michalska founded Ethica and advises boards and executive teams in regulated firms on what needs to change to turn AI plans into business value.</p>
-        <p>She has 20 years of experience in global banking, where she led complex transformation across jurisdictions and business functions, and holds a PhD in Enterprise Risk Management.</p>
+        <p class="about-copy">Dr Joanna Michalska founded Ethica and advises boards and executive teams in regulated firms on what needs to change to turn AI plans into business value.</p>
+        <p class="about-copy">In senior executive roles, she led work across enterprise risk, governance and complex transformation.</p>
         <div class="actions">
-          <a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a>
           <a class="link" href="/about/">About Joanna <Arrow /></a>
         </div>
       </div>
     </div>
     <div class="wrap logos" data-reveal>
+      <ul class="credentials" aria-label="Joanna’s credentials">
+        <li><strong>20 years</strong> in global banking</li>
+        <li><strong>PhD</strong> in Enterprise Risk Management</li>
+        <li><strong>Cross-border leadership</strong> across markets, products and regulatory jurisdictions</li>
+      </ul>
       <p class="logos-label">Professional and academic background</p>
-      <ul>
+      <ul class="affiliation-logos">
         {affiliations.map((a) => (
-          <li><a href={a.href} title={a.name}><img src={a.name === 'HSBC' ? '/assets/affiliations/hsbc-on-light.svg' : a.src} alt={a.name} loading="lazy" /></a></li>
+          <li><a href={a.href} title={a.name}><img src={a.name === 'HSBC' ? '/assets/affiliations/hsbc-on-light.svg' : a.src} alt={a.name} loading="lazy" class:list={[a.src.endsWith("/poznan.png") && "uam-logo"]} /></a></li>
         ))}
       </ul>
     </div>
@@ -111,7 +106,10 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
   <section class="stage-strip" aria-label="Recent speaking">
     <div class="wrap strip-head">
       <p class="eyebrow">On stage</p>
-      <a class="link" href="/about/#speaking">Speaking &amp; podcasts <Arrow /></a>
+      <div class="speaking-links">
+        <a class="link" href="/about/#speaking">Speaking &amp; podcasts <Arrow /></a>
+        <a class="link" href={`mailto:${site.email}?subject=Speaking%20invitation`}>Invite me to speak <Arrow /></a>
+      </div>
     </div>
     <div class="marquee" aria-hidden="true">
       <div class="track">
@@ -120,8 +118,6 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
     </div>
     <ul class="sr-only">{venues.map((v) => <li>{v}</li>)}</ul>
   </section>
-
-  <CtaBand secondary={{ href: '/services/', label: 'Compare services' }} />
 </Base>
 
 <style>
@@ -135,10 +131,6 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
   .hero-mark { position: absolute; inset: 0; margin: auto; width: 24%; height: auto; filter: drop-shadow(0 0 40px rgb(201 162 91 / 0.45)); animation: rise 1.6s var(--ease) 0.6s both; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes rise { from { opacity: 0; transform: scale(0.85); } }
-  .proof { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); }
-  .proof > div { display: flex; align-items: baseline; gap: 1rem; padding: 1.75rem 1.5rem 2.25rem 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
-  .proof > div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
-  .proof .big { font: 600 clamp(1.8rem, 3vw, 2.4rem)/1 var(--serif); color: var(--champagne); flex: none; }
 
   .journey-head { display: flex; flex-direction: column; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .journey h2 { max-width: 14em; }
@@ -180,12 +172,18 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
   .about h2 { max-width: 13em; }
   .logos { margin-top: clamp(4rem, 8vw, 6rem); padding-top: 2rem; border-top: 1px solid var(--paper-line); }
   .logos-label { font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: #6a5f51; margin-bottom: 1.75rem; }
-  .logos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem clamp(0.75rem, 3vw, 2rem); align-items: center; }
+  .credentials { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0 0 2rem; padding: 0; }
+  .credentials strong { display: block; }
+  .about-copy { color: #1b1814; font-size: 1rem; }
+  .logos .uam-logo { filter: brightness(0); }
+  .affiliation-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem clamp(0.75rem, 3vw, 2rem); align-items: center; }
   .logos a { display: grid; place-items: center; height: 4.75rem; }
   .logos img { max-height: 4rem; max-width: 100%; width: auto; object-fit: contain; }
 
   .stage-strip { padding-block: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); overflow: hidden; }
   .strip-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+  .speaking-links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+  .strip-head { flex-wrap: wrap; }
   .strip-head .eyebrow { margin: 0; }
   .marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .track { display: flex; width: max-content; animation: marquee 50s linear infinite; }
@@ -202,13 +200,14 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
     .hero-art { opacity: 0.25; }
     .review-grid, .about-grid { grid-template-columns: 1fr; }
     .portrait { max-width: 22rem; }
-    .logos ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .affiliation-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 761px) {
     .stages > li, .stage { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
     .stage { height: auto; }
   }
   @media (max-width: 760px) {
+    .credentials { grid-template-columns: 1fr; }
     .stages { grid-template-columns: 1fr; }
     .stages::before { top: 0; bottom: 0; left: 0.35rem; right: auto; width: 1px; height: auto; }
     .stage, .stages li + li .stage { padding: 0 0 2.5rem 2.25rem; border-left: 0; }
@@ -216,7 +215,5 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
     .stage-node { position: absolute; left: 0; top: 0.1rem; }
     .stage-num { background: none; padding: 0; }
     .stage::after, .stages li + li .stage::after { left: 2.25rem; }
-    .proof { grid-template-columns: 1fr; }
-    .proof > div, .proof > div + div { padding: 1.1rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
   }
 </style>

@@ -2,6 +2,8 @@
 import Logo from './Logo.astro';
 import Arrow from './Arrow.astro';
 import { nav, services, site } from '../data/site';
+interface Props { showBooking?: boolean }
+const { showBooking = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -9,7 +11,7 @@ const year = new Date().getFullYear();
     <div class="intro">
       <Logo />
       <p>Independent advisory for boards and executive teams in regulated firms.</p>
-      <a class="link" href={site.calendly}>Book a 20-minute call <Arrow /></a>
+      {showBooking && <a class="link" href={site.calendly}>Book a 20-minute call <Arrow /></a>}
     </div>
     <nav aria-label="Footer navigation" class="cols">
       <div>
