@@ -41,7 +41,7 @@ import { site, principles, speaking, podcasts } from '../data/site';
       </div>
     </div>
     <div class="wrap bg-grid capabilities" data-reveal>
-      <h3 class="eyebrow">Core capabilities</h3>
+      <h3 class="eyebrow">My expertise</h3>
       <ul>
         <li>Board and executive advisory</li>
         <li>Enterprise and non-financial risk</li>
@@ -50,6 +50,22 @@ import { site, principles, speaking, podcasts } from '../data/site';
         <li>AI governance and human oversight</li>
         <li>Operational resilience</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="regulatory-banner" aria-labelledby="regulatory-heading">
+    <div class="wrap bg-grid">
+      <h2 class="eyebrow" id="regulatory-heading">Regulation and frameworks</h2>
+      <dl>
+        <div>
+          <dt>Regulatory jurisdictions</dt>
+          <dd>UK, EU and US, with global regulatory responsibilities spanning more than 100 jurisdictions.</dd>
+        </div>
+        <div>
+          <dt>AI regulation, standards and guidance</dt>
+          <dd>EU AI Act, ISO/IEC 42001 and NIST AI Risk Management Framework.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -98,6 +114,15 @@ import { site, principles, speaking, podcasts } from '../data/site';
 </Base>
 
 <style>
+  .regulatory-banner { padding-block: clamp(1.75rem, 4vw, 3rem); background: var(--ink-3); border-block: 1px solid var(--line); }
+  .regulatory-banner h2, .regulatory-banner dl, .regulatory-banner dd { margin: 0; }
+  .regulatory-banner dl { display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .regulatory-banner dt { color: var(--champagne); font-weight: 600; margin-bottom: 0.35rem; }
+  .regulatory-banner dd { color: #d4cec4; }
+  @media (max-width: 560px) {
+    .regulatory-banner dl { grid-template-columns: 1fr; }
+  }
+
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); gap: clamp(2rem, 7vw, 6rem); align-items: center; }
   .name { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
   .name h1 { margin: 0; }
