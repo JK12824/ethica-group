@@ -40,7 +40,7 @@ import { site, principles, speaking, podcasts } from '../data/site';
         <p>I have a PhD in Enterprise Risk Management and continue my research on accountability, decision architecture and intervention in partnership with researchers and industry practitioners. This includes testing whether people in oversight roles can intervene in AI decisions in practice.</p>
       </div>
     </div>
-    <div class="wrap capabilities" data-reveal>
+    <div class="wrap bg-grid capabilities" data-reveal>
       <h3 class="eyebrow">Core capabilities</h3>
       <ul>
         <li>Board and executive advisory</li>
@@ -48,6 +48,7 @@ import { site, principles, speaking, podcasts } from '../data/site';
         <li>Regulatory compliance and controls</li>
         <li>Operating model design and transformation</li>
         <li>AI governance and human oversight</li>
+        <li>Operational resilience</li>
       </ul>
     </div>
   </section>
@@ -110,9 +111,13 @@ import { site, principles, speaking, podcasts } from '../data/site';
   .sticky { position: sticky; top: 7rem; }
   .sticky h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
   .prose p { color: #d4cec4; max-width: 40rem; font-size: 1.0625rem; line-height: 1.65; }
-  .capabilities { margin-top: clamp(3.5rem, 7vw, 5.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
-  .capabilities ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
-  .capabilities li { color: var(--champagne); font-weight: 600; }
+  .capabilities { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .capabilities .eyebrow { margin: 0; }
+  .capabilities ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem 1.5rem; }
+  @media (min-width: 821px) {
+    .capabilities ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; }
+  }
+  .capabilities li { color: var(--champagne); font-size: 1.0625rem; font-weight: 600; line-height: 1.65; }
 
   .bring-h { max-width: 14em; margin-bottom: clamp(2rem, 4vw, 3rem); }
   .principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--paper-line); }
