@@ -121,7 +121,7 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
 </Base>
 
 <style>
-  .hero { position: relative; overflow: hidden; padding-top: clamp(3rem, 7vw, 6rem); }
+  .hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5.5rem); }
   .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70rem 40rem at 85% 70%, rgb(201 162 91 / 0.17), transparent 60%), radial-gradient(40rem 30rem at -10% -10%, rgb(201 162 91 / 0.06), transparent 70%); }
   .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
   .hero h1 { font-size: clamp(2.25rem, 4.4vw, 4.2rem); line-height: 1.12; }
