@@ -17,9 +17,9 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow" data-reveal>Independent advisory · Regulated firms</p>
-        <h1 data-reveal style="--d:.05s">Decide where AI can add value. Adopt and scale <em>with accountability.</em></h1>
+        <h1 data-reveal style="--d:.05s"><span>Decide where AI can add value.</span> <span>Adopt and scale <em>with accountability.</em></span></h1>
         <p class="lede" data-reveal style="--d:.12s">Turning AI ambition into business value takes clear choices about where to use AI, who owns delivery and what needs to change across the organisation.</p>
-        <p class="lede muted-lede" data-reveal style="--d:.18s">Ethica advises boards and executive teams in regulated firms on which AI opportunities to prioritise, how to put them into practice and how to maintain effective oversight as they scale.</p>
+        <p class="lede" data-reveal style="--d:.18s">Ethica advises boards and executive teams in regulated firms on which AI opportunities to prioritise, how to put them into practice and how to maintain effective oversight as they scale.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <Hex />
@@ -82,7 +82,7 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
         <p class="eyebrow">About Ethica</p>
         <h2>Two decades in international banking</h2>
         <p class="about-copy">Dr Joanna Michalska founded Ethica and advises boards and executive teams in regulated firms on what needs to change to turn AI plans into business value.</p>
-        <p class="about-copy">In senior executive roles, she led work across enterprise risk, governance and complex transformation.</p>
+        <p class="about-copy">In senior executive roles, she led work across enterprise risk, governance and complex transformation. She brings that experience and a founder’s perspective to help leaders decide which problems to tackle first, weighing the value to the business against the cost and risk of delivering change.</p>
         <div class="actions">
           <a class="link" href="/about/">About Joanna <Arrow /></a>
         </div>
@@ -123,9 +123,10 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
 <style>
   .hero { position: relative; overflow: hidden; padding-top: clamp(3rem, 7vw, 6rem); }
   .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70rem 40rem at 85% 70%, rgb(201 162 91 / 0.17), transparent 60%), radial-gradient(40rem 30rem at -10% -10%, rgb(201 162 91 / 0.06), transparent 70%); }
-  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); align-items: center; gap: 2rem; }
-  .hero h1 { max-width: 11.5em; }
-  .muted-lede { color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.1rem); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+  .hero h1 { font-size: clamp(2.25rem, 4.4vw, 4.2rem); line-height: 1.12; }
+  .hero h1 span { display: block; text-wrap: balance; }
+  .hero-copy .lede { max-width: 45rem; font-weight: 400; }
   .hero-art { position: relative; aspect-ratio: 1; max-width: 34rem; justify-self: end; width: 100%; }
   .hero-art :global(.hex) { width: 100%; height: 100%; animation: spin 140s linear infinite; }
   .hero-mark { position: absolute; inset: 0; margin: auto; width: 24%; height: auto; filter: drop-shadow(0 0 40px rgb(201 162 91 / 0.45)); animation: rise 1.6s var(--ease) 0.6s both; }
@@ -174,7 +175,7 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
   .logos-label { font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: #6a5f51; margin-bottom: 1.75rem; }
   .credentials { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0 0 2rem; padding: 0; }
   .credentials strong { display: block; }
-  .about-copy { color: #1b1814; font-size: 1rem; }
+  .about-copy { color: #1b1814; font-size: clamp(1.0625rem, 1.35vw, 1.1875rem); line-height: 1.65; }
   .logos .uam-logo { filter: brightness(0); }
   .affiliation-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem clamp(0.75rem, 3vw, 2rem); align-items: center; }
   .logos a { display: grid; place-items: center; height: 4.75rem; }
