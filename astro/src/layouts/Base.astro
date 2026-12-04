@@ -10,6 +10,8 @@ import { site } from '../data/site';
 interface Props { title: string; description?: string; bodyClass?: string; showFooterBooking?: boolean }
 const { title, description = site.description, bodyClass, showFooterBooking = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const homePreview = canonical.pathname === '/';
+const socialImage = new URL(homePreview ? '/ethica-homepage-preview.jpg' : '/ethica-icon.png', Astro.site);
 const fullTitle = title.includes('Ethica') ? title : `${title} | Ethica Group`;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -37,8 +39,13 @@ const jsonLd = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/ethica-icon.png', Astro.site)} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={socialImage} />
+    {homePreview && <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Ethica Group homepage. Decide where AI can add value. Adopt and scale with accountability." />
+    </>}
+    <meta name="twitter:card" content={homePreview ? 'summary_large_image' : 'summary'} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
