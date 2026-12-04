@@ -130,6 +130,9 @@ const regulatoryStrips = [
 <style>
   .regulatory-banner { padding-block: 1rem; background: var(--ink-3); border-block: 1px solid var(--line); }
   .section-label::before { content: none; }
+  @media (max-width: 480px) {
+    .section-label { letter-spacing: 0.06em; }
+  }
   .regulatory-strip { border-top: 1px solid var(--line); padding-block: 1rem; }
   .regulatory-strip:first-child { border-top: 0; }
   .regulatory-strip h3 { margin: 0 0 0.7rem; }
