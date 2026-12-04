@@ -41,7 +41,7 @@ const regulatoryStrips = [
   <section class="section">
     <div class="wrap bg-grid">
       <div class="sticky" data-reveal>
-        <p class="eyebrow">My background</p>
+        <p class="eyebrow section-label">My Background</p>
         <h2>Twenty years of risk, governance and transformation</h2>
       </div>
       <div class="prose" data-reveal style="--d:.08s">
@@ -52,7 +52,7 @@ const regulatoryStrips = [
       </div>
     </div>
     <div class="wrap capabilities" data-reveal>
-      <h2>My expertise</h2>
+      <h2 class="eyebrow section-label">My Expertise</h2>
       <ul>
         <li>Board and executive advisory</li>
         <li>Enterprise and non-financial risk</li>
@@ -68,11 +68,10 @@ const regulatoryStrips = [
 
   <section class="regulatory-banner" id="regulatory-heading" aria-label="Regulators and frameworks">
     <div class="wrap">
-      <label class="motion-control"><input type="checkbox" /> Pause scrolling</label>
       {regulatoryStrips.map(({ label, items }) => (
         <div class="regulatory-strip">
-          <h3 class="eyebrow">{label}</h3>
-          <div class="regulatory-window">
+          <h3 class="eyebrow section-label">{label}</h3>
+          <div class="regulatory-window" tabindex="0" role="group" aria-label={label}>
             <div class="regulatory-track">
               <ul>{items.map((item) => <li>{item}<span aria-hidden="true">◆</span></li>)}</ul>
               <ul aria-hidden="true">{items.map((item) => <li>{item}<span>◆</span></li>)}</ul>
@@ -130,28 +129,26 @@ const regulatoryStrips = [
 
 <style>
   .regulatory-banner { padding-block: 1rem; background: var(--ink-3); border-block: 1px solid var(--line); }
-  .motion-control { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); margin: 0.25rem 0 1rem; }
-  .regulatory-strip { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr); align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding-block: 0.9rem; }
-  .regulatory-strip h3 { margin: 0; }
+  .section-label::before { content: none; }
+  .regulatory-strip { border-top: 1px solid var(--line); padding-block: 1rem; }
+  .regulatory-strip:first-child { border-top: 0; }
+  .regulatory-strip h3 { margin: 0 0 0.7rem; }
   .regulatory-window { overflow: hidden; }
   .regulatory-track { display: flex; width: max-content; animation: regulatory-scroll 64s linear infinite; }
   .regulatory-track ul { list-style: none; display: flex; margin: 0; padding: 0; color: var(--champagne); }
   .regulatory-track li { display: flex; align-items: center; gap: 1.25rem; margin-right: 1.25rem; }
   .regulatory-track li span { color: var(--gold); font-size: 0.55rem; }
   .regulatory-window:hover .regulatory-track { animation-play-state: paused; }
-  .motion-control:has(:checked) ~ .regulatory-strip .regulatory-track { width: auto; animation: none; }
-  .motion-control:has(:checked) ~ .regulatory-strip ul { flex-wrap: wrap; row-gap: 0.5rem; }
-  .motion-control:has(:checked) ~ .regulatory-strip ul[aria-hidden] { display: none; }
+  .regulatory-window:focus-visible .regulatory-track { width: auto; animation: none; }
+  .regulatory-window:focus-visible ul { flex-wrap: wrap; row-gap: 0.5rem; }
+  .regulatory-window:focus-visible ul[aria-hidden] { display: none; }
   @keyframes regulatory-scroll { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
-    .motion-control { display: none; }
     .regulatory-track { width: auto; animation: none; }
     .regulatory-track ul { flex-wrap: wrap; row-gap: 0.5rem; }
     .regulatory-track ul[aria-hidden] { display: none; }
   }
-  @media (max-width: 680px) {
-    .regulatory-strip { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-  }
+
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr); gap: clamp(2rem, 7vw, 6rem); align-items: center; }
   .name { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
   .name h1 { margin: 0; }
