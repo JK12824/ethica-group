@@ -102,6 +102,9 @@ const assess = serviceBySlug('assess');
 
   .r-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding-block: clamp(2.75rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
   .r-row:first-child { padding-top: 0; }
+  @media (min-width: 861px) {
+    .r-body { padding-top: clamp(2.75rem, 4.25vw, 3.75rem); }
+  }
   .r-meta .n { display: block; font: 600 clamp(3rem, 6vw, 4.5rem)/0.9 var(--serif); color: transparent; -webkit-text-stroke: 1px var(--gold); margin-bottom: 1.25rem; }
   .r-meta .eyebrow { margin-bottom: 1rem; }
   .r-meta h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }

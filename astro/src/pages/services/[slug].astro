@@ -15,7 +15,7 @@ const List = s.ordered ? 'ol' : 'ul';
       <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/services/">Services</a><span aria-hidden="true">/</span><span>{s.verb}</span></nav>
       <p class="eyebrow" data-reveal><span class="num">{s.num}</span> {s.verb} · {s.stage}</p>
       <h1 data-reveal style="--d:.05s">{s.name}</h1>
-      <div class="detail-grid">
+      <div class:list={["detail-grid", { "assess-detail": s.slug === "assess" }]}>
         <div data-reveal style="--d:.1s">
           <h2 class="question">{s.question}</h2>
           <p class="lede">{s.intro}</p>
@@ -66,6 +66,9 @@ const List = s.ordered ? 'ol' : 'ul';
   .crumbs a:hover { text-decoration: underline; }
   h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); max-width: 15em; }
   .detail-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(2rem, 4vw, 3rem); align-items: start; }
+  @media (min-width: 821px) {
+    .assess-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 4.5vw, 4rem); }
+  }
   .direct-adviser { max-width: 40rem; color: var(--muted); }
   .direct-adviser a { color: var(--champagne); }
   .question { font-size: clamp(1.35rem, 2.6vw, 2rem); color: var(--gold); max-width: 22em; }

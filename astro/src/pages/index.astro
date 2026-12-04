@@ -48,11 +48,7 @@ const venues = [
               <span class="stage-num" aria-hidden="true">{s.num}</span>
               <h3>{homeJourney[i].stage}</h3>
               <p>{homeJourney[i].summary}</p>
-              <span class="stage-foot">
-                <span class="stage-verb">{s.verb}</span>
-                <span class="stage-name">{s.name}</span>
-                <span class="stage-cta">Explore more <Arrow /></span>
-              </span>
+              <span class="stage-cta">Explore {s.verb} <Arrow /></span>
             </a>
           </li>
         ))}
@@ -147,10 +143,7 @@ const venues = [
   .stage-num { font: 600 0.85rem/1 var(--serif); letter-spacing: 0.1em; color: var(--bronze); margin-bottom: 1rem; }
   .stage h3 { color: #15120e; font: 600 1.125rem/1.35 var(--sans); text-wrap: initial; margin: 0 0 0.55rem; }
   .stage p { color: #4f463b; margin: 0 0 1.25rem; }
-  .stage-foot { display: grid; align-content: start; justify-items: start; gap: 0.35rem; color: var(--bronze); }
-  .stage-verb { font: 600 0.75rem/1.2 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
-  .stage-name { font: 600 0.875rem/1.35 var(--sans); color: #2a2219; }
-  .stage-cta { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; margin-top: 0.4rem; }
+  .stage-cta { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--bronze); margin-top: 0.4rem; }
   .stage:hover .stage-cta, .stage:focus-visible .stage-cta { text-decoration: underline; }
   @media (min-width: 1101px) {
     .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.75rem; }
