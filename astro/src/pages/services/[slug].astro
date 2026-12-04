@@ -1,18 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { services, site, type Service } from '../../data/site';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service: s } = Astro.props as { service: Service };
-const idx = services.findIndex((x) => x.slug === s.slug);
-const next = services[(idx + 1) % services.length];
 const List = s.ordered ? 'ol' : 'ul';
 ---
-<Base title={s.name} description={`${s.name}: ${s.question} ${s.intro}`}>
+<Base showFooterBooking={false} title={s.name} description={`${s.name}: ${s.question} ${s.intro}`}>
   <section class="page-hero grain">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="/services/">Services</a><span aria-hidden="true">/</span><span>{s.verb}</span></nav>
@@ -22,6 +19,7 @@ const List = s.ordered ? 'ol' : 'ul';
         <div data-reveal style="--d:.1s">
           <h2 class="question">{s.question}</h2>
           <p class="lede">{s.intro}</p>
+          <p class="direct-adviser">You work directly with <a href="/about/">Dr Joanna Michalska</a>, drawing on her experience leading risk, governance and complex transformation in international banking.</p>
           <div class="actions"><a class="btn" href={site.calendly}>Book a 20-minute call <Arrow /></a></div>
         </div>
         <aside class="deliverable" aria-label="What you get" data-reveal style="--d:.16s">
@@ -57,14 +55,9 @@ const List = s.ordered ? 'ol' : 'ul';
   <section class="next">
     <div class="wrap next-inner">
       <a class="link" href="/services/"><span class="back">←</span> Compare services</a>
-      <a class="next-card" href={`/services/${next.slug}/`}>
-        <span class="eyebrow">{idx === services.length - 1 ? 'Back to the start' : 'Next stage'} · {next.verb}</span>
-        <span class="next-name">{next.name} <Arrow /></span>
-      </a>
     </div>
   </section>
 
-  <CtaBand />
 </Base>
 
 <style>
@@ -73,6 +66,8 @@ const List = s.ordered ? 'ol' : 'ul';
   .crumbs a:hover { text-decoration: underline; }
   h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); max-width: 15em; }
   .detail-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(2rem, 4vw, 3rem); align-items: start; }
+  .direct-adviser { max-width: 40rem; color: var(--muted); }
+  .direct-adviser a { color: var(--champagne); }
   .question { font-size: clamp(1.35rem, 2.6vw, 2rem); color: var(--gold); max-width: 22em; }
   .deliverable { position: relative; padding: clamp(1.5rem, 3vw, 2.5rem); background: rgb(21 21 24 / 0.75); border: 1px solid var(--line-strong); }
   .deliverable::before { content: ''; position: absolute; top: -1px; left: -1px; right: -1px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
@@ -98,20 +93,12 @@ const List = s.ordered ? 'ol' : 'ul';
   .steps p { color: #4f463b; }
 
   .next { border-bottom: 1px solid var(--line); }
-  .next-inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding-block: 2.5rem; }
+  .next-inner { padding-block: 2.5rem; }
   .back { font-size: 1rem; }
-  .next-card { text-decoration: none; text-align: right; display: grid; gap: 0.5rem; }
-  .next-card .eyebrow { margin: 0; justify-content: flex-end; }
-  .next-name { display: inline-flex; align-items: center; gap: 0.8rem; justify-content: flex-end; font: 600 clamp(1.2rem, 2.4vw, 1.7rem)/1.2 var(--serif); color: var(--champagne); }
-  .next-card:hover .next-name { color: var(--gold); }
-  .next-card :global(.arrow) { transition: transform 0.35s var(--ease); }
-  .next-card:hover :global(.arrow) { transform: translateX(6px); }
 
   @media (max-width: 820px) {
     .detail-grid, .process-head, .steps { grid-template-columns: 1fr; }
     .steps li, .steps li + li { padding: 1.75rem 0 1.75rem; border-left: 0; }
     .is-ordered li:not(:last-child)::after { display: none; }
-    .next-card { text-align: left; }
-    .next-card .eyebrow, .next-name { justify-content: flex-start; }
   }
 </style>
