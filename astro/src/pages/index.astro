@@ -10,7 +10,14 @@ const homeJourney = [
   { stage: 'Implementing and transforming', summary: 'Redesign how teams work, who can decide and how risks are managed.' },
   { stage: 'Scaling and evolving', summary: 'Decide what to scale, what to delegate and where oversight needs to change.' },
 ];
-const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''));
+const venues = [
+  ...speaking
+    .filter(({ title }) => title !== 'Agentic Expo 2027')
+    .map(({ event }) => event === 'Open Banking Expo 2026'
+      ? 'Open Banking Expo London 2026'
+      : event.replace('Retail Tech Leaders · ', '')),
+  'AI Summit London 2026',
+];
 ---
 <Base title="Ethica Group | Independent advisory for boards and executives" showFooterBooking={false}>
   <section class="hero grain">
@@ -92,7 +99,7 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
       <ul class="credentials" aria-label="Joanna’s credentials">
         <li><strong>20 years</strong> in global banking</li>
         <li><strong>PhD</strong> in Enterprise Risk Management</li>
-        <li><strong>Cross-border leadership</strong> across markets, products and regulatory jurisdictions</li>
+        <li><strong>Cross-border leadership</strong> across markets, products and global regulatory jurisdictions</li>
       </ul>
       <p class="logos-label">Professional and academic background</p>
       <ul class="affiliation-logos">
@@ -143,19 +150,19 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
   .stage-num { font: 600 0.85rem/1 var(--serif); letter-spacing: 0.1em; color: var(--bronze); background: var(--paper); padding-right: 0.75rem; position: relative; }
   .stage-node { width: 0.7rem; height: 0.7rem; transform: rotate(45deg); border: 1px solid var(--bronze); background: var(--paper); position: relative; transition: background 0.35s var(--ease), transform 0.5s var(--ease); }
   .stage:hover .stage-node { background: var(--bronze); transform: rotate(225deg); }
-  .stage h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); color: #15120e; }
+  .stage h3 { font-size: clamp(1.125rem, 1.55vw, 1.4rem); color: #15120e; }
   .stage p { color: #4f463b; flex: 1; }
   .stage-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.2rem 1rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--paper-line); color: var(--bronze); }
   .stage-verb { grid-column: 1; font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; }
-  .stage-name { grid-column: 1; font: 600 1.05rem/1.35 var(--serif); color: #2a2219; }
-  .stage-foot :global(.arrow) { grid-column: 2; grid-row: 1 / 3; transition: transform 0.35s var(--ease); }
+  .stage-name { grid-column: 1 / -1; font: 600 0.9rem/1.35 var(--sans); color: #2a2219; }
+  .stage-foot :global(.arrow) { grid-column: 2; grid-row: 1; transition: transform 0.35s var(--ease); }
   .stage:hover .stage-foot :global(.arrow) { transform: translateX(6px); }
   .stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--bronze); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
   .stages li + li .stage::after { left: 2rem; }
   .stage:hover::after { transform: scaleX(1); }
 
   .review { background: linear-gradient(135deg, #231c12 0%, #0f0d0a 70%); }
-  .review-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .review-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 4.5vw, 4.5rem); align-items: center; }
   .review-card { border: 1px solid var(--line-strong); background: rgb(7 7 8 / 0.45); padding: clamp(1.5rem, 3vw, 2.5rem); position: relative; }
   .review-card::before { content: ''; position: absolute; top: -1px; left: -1px; width: 4rem; height: 2px; background: var(--gold); }
   .weeks { display: flex; align-items: center; gap: 1rem; padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
@@ -203,12 +210,16 @@ const venues = speaking.map((s) => s.event.replace('Retail Tech Leaders · ', ''
     .portrait { max-width: 22rem; }
     .affiliation-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (min-width: 761px) {
+  @media (min-width: 1101px) {
     .stages > li, .stage { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-    .stage { height: auto; }
+    .stage { height: auto; padding-right: 1rem; }
+    .stages li + li .stage { padding-left: 1rem; }
+    .stages li + li .stage::after { left: 1rem; }
   }
   @media (max-width: 760px) {
     .credentials { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 1100px) {
     .stages { grid-template-columns: 1fr; }
     .stages::before { top: 0; bottom: 0; left: 0.35rem; right: auto; width: 1px; height: auto; }
     .stage, .stages li + li .stage { padding: 0 0 2.5rem 2.25rem; border-left: 0; }
