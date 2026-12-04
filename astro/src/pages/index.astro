@@ -45,13 +45,13 @@ const venues = [
         {services.map((s, i) => (
           <li data-reveal style={`--d:${0.08 * i}s`}>
             <a class="stage" href={`/services/${s.slug}/`}>
-              <span class="stage-top"><span class="stage-num">{s.num}</span><span class="stage-node" aria-hidden="true"></span></span>
+              <span class="stage-num" aria-hidden="true">{s.num}</span>
               <h3>{homeJourney[i].stage}</h3>
               <p>{homeJourney[i].summary}</p>
               <span class="stage-foot">
                 <span class="stage-verb">{s.verb}</span>
                 <span class="stage-name">{s.name}</span>
-                <Arrow />
+                <span class="stage-cta">Explore more <Arrow /></span>
               </span>
             </a>
           </li>
@@ -142,24 +142,20 @@ const venues = [
 
   .journey-head { display: flex; flex-direction: column; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .journey h2 { max-width: 14em; }
-  .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; position: relative; }
-  .stages::before { content: ''; position: absolute; top: 1.35rem; left: 0; right: 0; height: 1px; background: var(--paper-line); }
-  .stage { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0 2rem 2.25rem 0; text-decoration: none; }
-  .stages li + li .stage { padding-left: 2rem; border-left: 1px solid var(--paper-line); }
-  .stage-top { display: flex; align-items: center; gap: 1rem; height: 2.7rem; margin-bottom: 1.75rem; }
-  .stage-num { font: 600 0.85rem/1 var(--serif); letter-spacing: 0.1em; color: var(--bronze); background: var(--paper); padding-right: 0.75rem; position: relative; }
-  .stage-node { width: 0.7rem; height: 0.7rem; transform: rotate(45deg); border: 1px solid var(--bronze); background: var(--paper); position: relative; transition: background 0.35s var(--ease), transform 0.5s var(--ease); }
-  .stage:hover .stage-node { background: var(--bronze); transform: rotate(225deg); }
-  .stage h3 { font-size: clamp(1.125rem, 1.55vw, 1.4rem); color: #15120e; }
-  .stage p { color: #4f463b; flex: 1; }
-  .stage-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.2rem 1rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--paper-line); color: var(--bronze); }
-  .stage-verb { grid-column: 1; font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; }
-  .stage-name { grid-column: 1 / -1; font: 600 0.875rem/1.35 var(--sans); color: #2a2219; }
-  .stage-foot :global(.arrow) { grid-column: 2; grid-row: 1; transition: transform 0.35s var(--ease); }
-  .stage:hover .stage-foot :global(.arrow) { transform: translateX(6px); }
-  .stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--bronze); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
-  .stages li + li .stage::after { left: 2rem; }
-  .stage:hover::after { transform: scaleX(1); }
+  .stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .stage { display: grid; min-width: 0; padding: 1.15rem 0 0.85rem; border-top: 1px solid var(--paper-line); text-decoration: none; }
+  .stage-num { font: 600 0.85rem/1 var(--serif); letter-spacing: 0.1em; color: var(--bronze); margin-bottom: 1rem; }
+  .stage h3 { color: #15120e; font: 600 1.125rem/1.35 var(--sans); text-wrap: initial; margin: 0 0 0.55rem; }
+  .stage p { color: #4f463b; margin: 0 0 1.25rem; }
+  .stage-foot { display: grid; align-content: start; justify-items: start; gap: 0.35rem; color: var(--bronze); }
+  .stage-verb { font: 600 0.75rem/1.2 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; }
+  .stage-name { font: 600 0.875rem/1.35 var(--sans); color: #2a2219; }
+  .stage-cta { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; margin-top: 0.4rem; }
+  .stage:hover .stage-cta, .stage:focus-visible .stage-cta { text-decoration: underline; }
+  @media (min-width: 1101px) {
+    .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.75rem; }
+    .stages > li, .stage { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  }
 
   .review { background: linear-gradient(135deg, #231c12 0%, #0f0d0a 70%); }
   .review-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 4.5vw, 4.5rem); align-items: center; }
@@ -210,24 +206,7 @@ const venues = [
     .portrait { max-width: 22rem; }
     .affiliation-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (min-width: 1101px) {
-    .stage h3 { font-size: clamp(1rem, 1.5vw, 1.4rem); }
-    .stage h3, .stage-name { text-wrap: nowrap; }
-    .stages > li, .stage { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-    .stage { height: auto; padding-right: 1rem; }
-    .stages li + li .stage { padding-left: 1rem; }
-    .stages li + li .stage::after { left: 1rem; }
-  }
   @media (max-width: 760px) {
     .credentials { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 1100px) {
-    .stages { grid-template-columns: 1fr; }
-    .stages::before { top: 0; bottom: 0; left: 0.35rem; right: auto; width: 1px; height: auto; }
-    .stage, .stages li + li .stage { padding: 0 0 2.5rem 2.25rem; border-left: 0; }
-    .stage-top { height: auto; margin-bottom: 1rem; }
-    .stage-node { position: absolute; left: 0; top: 0.1rem; }
-    .stage-num { background: none; padding: 0; }
-    .stage::after, .stages li + li .stage::after { left: 2.25rem; }
   }
 </style>
