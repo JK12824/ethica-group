@@ -154,7 +154,7 @@ const venues = [
   .stage p { color: #4f463b; flex: 1; }
   .stage-foot { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.2rem 1rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--paper-line); color: var(--bronze); }
   .stage-verb { grid-column: 1; font: 600 0.7rem/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; }
-  .stage-name { grid-column: 1 / -1; font: 600 0.9rem/1.35 var(--sans); color: #2a2219; }
+  .stage-name { grid-column: 1 / -1; font: 600 0.875rem/1.35 var(--sans); color: #2a2219; }
   .stage-foot :global(.arrow) { grid-column: 2; grid-row: 1; transition: transform 0.35s var(--ease); }
   .stage:hover .stage-foot :global(.arrow) { transform: translateX(6px); }
   .stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--bronze); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
@@ -211,6 +211,8 @@ const venues = [
     .affiliation-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 1101px) {
+    .stage h3 { font-size: clamp(1rem, 1.5vw, 1.4rem); }
+    .stage h3, .stage-name { text-wrap: nowrap; }
     .stages > li, .stage { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
     .stage { height: auto; padding-right: 1rem; }
     .stages li + li .stage { padding-left: 1rem; }
