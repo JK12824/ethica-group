@@ -43,7 +43,7 @@ const List = s.ordered ? 'ol' : 'ul';
       <List class={`steps ${s.ordered ? 'is-ordered' : 'is-set'}${s.slug === 'assess' ? ' assess-steps' : ''}`}>
         {s.steps.map((step, i) => (
           <li data-reveal style={`--d:${0.1 * i}s`}>
-            <span class="step-mark" aria-hidden="true">{s.ordered ? `0${i + 1}` : '◆'}</span>
+            <span class="step-mark" aria-hidden="true">{s.ordered ? i + 1 : '◆'}</span>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
           </li>

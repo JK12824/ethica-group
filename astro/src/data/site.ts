@@ -50,7 +50,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: 'assess',
-    num: '01',
+    num: '1',
     verb: 'Assess',
     name: 'Executive Authority Review',
     stage: 'Exploring and planning',
@@ -80,7 +80,7 @@ export const services: Service[] = [
   },
   {
     slug: 'architect',
-    num: '02',
+    num: '2',
     verb: 'Architect',
     name: 'Decision Architecture & Oversight Design',
     stage: 'Implementing and transforming',
@@ -109,7 +109,7 @@ export const services: Service[] = [
   },
   {
     slug: 'advise',
-    num: '03',
+    num: '3',
     verb: 'Advise',
     name: 'Strategic Executive Advisory',
     stage: 'Scaling and evolving',
