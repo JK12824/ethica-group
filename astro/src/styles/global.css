@@ -63,6 +63,7 @@ em.gold, h1 em, h2 em { font-style: normal; color: var(--gold); }
   color: var(--gold);
 }
 .eyebrow::before { content: ''; width: 2.25rem; height: 1px; background: currentColor; opacity: 0.7; }
+:is(.hero, .page-hero) .eyebrow::before { content: none; }
 .eyebrow .num { font-family: var(--serif); letter-spacing: 0.08em; }
 
 .lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.65; color: #d4cec4; font-weight: 300; max-width: 40rem; }
