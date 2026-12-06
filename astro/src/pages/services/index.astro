@@ -6,12 +6,12 @@ import { site, services } from '../../data/site';
 const journey = {
   assess: {
     stage: 'Exploring and planning',
-    situation: 'Several initiatives are competing for funding. Which should we prioritise?',
+    situation: 'You’re exploring where AI could add value, or you have several initiatives competing for funding. How do you decide what to back and why?',
     outcome: 'A four-week executive brief on what to prioritise and why, so you can commit resources with a clear view of value, risk and readiness.',
   },
   architect: {
     stage: 'Implementing and transforming',
-    situation: 'We’ve chosen what to do. What needs to change in our operating model, controls and teams before we can deliver it?',
+    situation: 'You’ve chosen what to do. Now you need to design or redesign how your teams work, who can decide and what controls are needed to deliver.',
     outcome: 'An operating model and delivery plan that show who owns delivery, who can approve each step and what controls need to be in place before the change goes live.',
   },
   advise: {
@@ -97,11 +97,8 @@ const journey = {
         })}
       </ol>
       <div class="engagement-formats" id="start-here" data-reveal>
-        <p>Start with one board decision, a leadership workshop or a targeted risk and governance review. We also support broader transformation and provide ongoing executive advice.</p>
-        <div class="booking-invitation">
-          <p>Bring the decision or change you’re facing and any deadline. We’ll discuss where you need help and whether a focused engagement makes sense.</p>
-          <a class="btn" href={site.calendly}>Start here <Arrow /></a>
-        </div>
+        <p>Bring one decision you need to make or one change you need to deliver. We can start with a leadership workshop, a targeted risk and governance review or focused advice. I can also support a broader transformation or advise as decisions arise.</p>
+        <a class="btn" href={site.calendly}>Start here <Arrow /></a>
       </div>
     </div>
   </section>
@@ -186,6 +183,5 @@ const journey = {
     .stage::after, .stages li + li .stage::after { left: 2.25rem; }
   }
   .engagement-formats { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .engagement-formats p { margin: 0; max-width: 65ch; }
-  .engagement-formats .booking-invitation { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1rem; }
+  .engagement-formats p { margin: 0 0 1rem; max-width: 90ch; }
 </style>
