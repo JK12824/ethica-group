@@ -7,17 +7,17 @@ const journey = {
   assess: {
     stage: 'Exploring and planning',
     situation: 'You know the business problems you want to solve. You need to decide what to prioritise and where AI could help.',
-    outcome: 'A four-week executive brief on what to prioritise and why.',
+    outcome: 'A four-week executive brief on what to prioritise and why, so you can commit resources with a clear view of value, risk and readiness.',
   },
   architect: {
     stage: 'Implementing and transforming',
     situation: 'You’ve set the direction. You need to strengthen or redesign your governance, controls and accountability so your teams can deliver the change.',
-    outcome: 'An operating model and delivery plan that show how your teams will manage the risk.',
+    outcome: 'An operating model and delivery plan that clarify ownership and approvals so teams can deliver within risk appetite.',
   },
   advise: {
     stage: 'Scaling and evolving',
     situation: 'You’re preparing a decision for the board on what to scale, what to delegate and how to oversee it.',
-    outcome: 'A board-ready recommendation with clear conditions for approval and review.',
+    outcome: 'A board-ready recommendation on what to scale and the conditions for expanding, pausing or stopping.',
   },
 } as const;
 ---
@@ -39,10 +39,10 @@ const journey = {
       <h2 id="challenges-title">What do you need to achieve?</h2>
       <div class="challenge-list" data-challenges>
         <button type="button" aria-expanded="false" aria-controls="challenge-1">
-          <span>Deliver change within risk appetite</span>
+          <span>Move AI pilots into production within risk appetite</span>
           <span class="challenge-toggle" aria-hidden="true"></span>
         </button>
-        <p id="challenge-1" hidden>We know what needs to change. How do we deliver it and stay within risk appetite?</p>
+        <p id="challenge-1" hidden>We have a pilot worth taking further. What needs to change in our controls, approvals and ways of working before it goes live?</p>
         <button type="button" aria-expanded="false" aria-controls="challenge-2">
           <span>Set limits on what AI agents can do</span>
           <span class="challenge-toggle" aria-hidden="true"></span>
@@ -52,17 +52,17 @@ const journey = {
           <span>Give your board evidence it can rely on</span>
           <span class="challenge-toggle" aria-hidden="true"></span>
         </button>
-        <p id="challenge-3" hidden>The board wants assurance over emerging risks. What evidence can we stand behind?</p>
+        <p id="challenge-3" hidden>The board wants assurance that AI risks are understood, owned and managed across the firm. What evidence can we stand behind?</p>
         <button type="button" aria-expanded="false" aria-controls="challenge-4">
-          <span>Clarify who can decide and who answers for the outcome</span>
+          <span>See where AI is used and who owns the risk</span>
           <span class="challenge-toggle" aria-hidden="true"></span>
         </button>
-        <p id="challenge-4" hidden>I’m accountable for outcomes I can’t fully see or control. How do we fix that?</p>
+        <p id="challenge-4" hidden>Can we see where AI is used across teams, which suppliers we rely on and who owns the risks?</p>
         <button type="button" aria-expanded="false" aria-controls="challenge-5">
           <span>Oversee more without adding headcount</span>
           <span class="challenge-toggle" aria-hidden="true"></span>
         </button>
-        <p id="challenge-5" hidden>We’re being asked to oversee more without adding headcount. What should we change first?</p>
+        <p id="challenge-5" hidden>As AI use grows, which skills and capacity do our leaders and teams need to make sound decisions and oversee more with the people we have?</p>
       </div>
     </div>
   </section>
@@ -97,6 +97,10 @@ const journey = {
           );
         })}
       </ol>
+      <div class="engagement-formats" data-reveal>
+        <h3>Start with a focused engagement</h3>
+        <p>Start with one board decision, a leadership workshop or a targeted risk and governance review. We also support broader transformation and provide ongoing executive advice.</p>
+      </div>
     </div>
   </section>
 
@@ -179,4 +183,7 @@ const journey = {
     .stage-num { background: none; padding: 0; }
     .stage::after, .stages li + li .stage::after { left: 2.25rem; }
   }
+  .engagement-formats { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .engagement-formats h3 { margin: 0 0 .5rem; }
+  .engagement-formats p { margin: 0; max-width: 65ch; }
 </style>
