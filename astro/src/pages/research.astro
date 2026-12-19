@@ -8,10 +8,11 @@ const topics = [
   { id: 'accountability', label: 'Accountability' },
   { id: 'decision-architecture', label: 'Decision architecture' },
   { id: 'intervention-readiness', label: 'Intervention readiness' },
+  { id: 'humans-lead-ai', label: 'Humans lead AI' },
 ];
 const assess = serviceBySlug('assess');
 ---
-<Base title="Research" description="Research by Dr Joanna Michalska on authority, accountability, decision architecture and intervention readiness for AI in regulated firms.">
+<Base title="Research" description="Research by Dr Joanna Michalska on decision authority, AI intervention readiness and the capabilities risk and compliance teams need in regulated firms.">
   <section class="page-hero grain">
     <div class="wrap r-hero">
       <div>
@@ -58,11 +59,11 @@ const assess = serviceBySlug('assess');
     <div class="wrap ir">
       <div data-reveal>
         <p class="eyebrow"><span class="num">4</span> Intervention readiness</p>
-        <h2 id="intervention-title">Can people intervene in time?</h2>
-        <p class="partner">Research in collaboration with <a href="https://intervene.uk/">Intervene</a></p>
+        <h2 id="intervention-title">Can people intervene before harm occurs?</h2>
+        <p class="partner">Research programme with <a href="https://intervene.uk/">Intervene</a></p>
       </div>
       <div data-reveal style="--d:.08s">
-        <p class="lede">We examine what people overseeing AI can do when a system or agent is already acting.</p>
+        <p class="lede">This research examines whether people who make or oversee AI-enabled decisions can recognise a problem and act in time, before an action becomes irreversible, causes serious harm or takes the firm beyond its risk appetite. We look at whether those people have the information, authority and practical means to intervene.</p>
         <ol class="chain" aria-label="Intervention sequence">
           <li><span>Recognise</span> a problem</li>
           <li><span>Decide</span> what to do</li>
@@ -73,26 +74,28 @@ const assess = serviceBySlug('assess');
     </div>
   </section>
 
-  <section class="section current grain" aria-labelledby="culture-title">
-    <div class="wrap cur-grid">
+  <div class="section current grain">
+    <section class="wrap cur-grid" id="humans-lead-ai" aria-labelledby="humans-lead-ai-title">
       <div data-reveal>
-        <h2 id="culture-title">How does the CRO role need to evolve for AI?</h2>
+        <p class="eyebrow">Humans lead AI</p>
+        <h2 id="humans-lead-ai-title">What kind of risk and compliance teams do businesses need as advanced technologies change how they operate?</h2>
       </div>
       <div data-reveal style="--d:.08s">
-        <p class="lede">Building on my PhD research, I’m exploring how chief risk officers should shape decisions about where to use AI, what to delegate and when to intervene. I study which capabilities and behaviours, from inviting early challenge to acting on concerns under pressure, help CROs improve decision quality and strengthen accountability.</p>
+        <p class="lede">This research examines who risk and compliance leaders need to hire, what capabilities they should develop in their existing teams and how they can retain that expertise. We look at the critical thinking, judgement and understanding of the business that people need to recognise emerging risks, challenge assumptions and improve the quality of decisions.</p>
+        <p class="lede">We also ask how quickly leaders can build those capabilities so their teams can help the business manage new risks while there’s still time to act.</p>
       </div>
-      <div class="collaboration" id="research-collaboration" data-reveal>
-        <p>If you’re working on any of these questions, I’d like to hear from you.</p>
-        <div class="actions"><a class="btn" href={`mailto:${site.email}?subject=Research%20collaboration`}>Discuss a research collaboration <Arrow /></a></div>
-      </div>
+    </section>
+    <div class="wrap collaboration" id="research-collaboration" data-reveal>
+      <p>If you’re working on any of these questions, I’d like to hear from you.</p>
+      <div class="actions"><a class="btn" href={`mailto:${site.email}?subject=Research%20collaboration`}>Discuss a research collaboration <Arrow /></a></div>
     </div>
-  </section>
+  </div>
 </Base>
 
 <style>
   .r-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.6fr); gap: 2rem; align-items: center; }
   .r-art { opacity: 0.55; max-width: 18rem; justify-self: end; width: 100%; }
-  .topics { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line-strong); }
+  .topics { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line-strong); }
   .topics a { display: flex; align-items: center; gap: 0.85rem; padding: 1.25rem 1rem 0 0; text-decoration: none; font: 500 0.95rem/1.3 var(--sans); color: var(--text); transition: color 0.3s; }
   .topics a + a { padding-left: 1rem; border-left: 1px solid var(--line); }
   .topics .n { font: 600 0.8rem/1 var(--serif); color: var(--gold); }
@@ -124,7 +127,7 @@ const assess = serviceBySlug('assess');
 
   .current { background: linear-gradient(135deg, #1d170f, #0a0908 65%); overflow: hidden; }
   .cur-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
-  .collaboration { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .collaboration { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
   .collaboration p { color: var(--muted); }
 
   @media (max-width: 860px) {
@@ -132,6 +135,7 @@ const assess = serviceBySlug('assess');
     .r-art { display: none; }
     .topics { grid-template-columns: 1fr 1fr; }
     .topics a, .topics a + a { padding: 1rem 0.75rem 1rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .topics a:last-child { grid-column: 1 / -1; }
     .r-row, .ir, .cur-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) { .chain { grid-template-columns: 1fr; } .chain li, .chain li + li { padding: 1rem 0; border-left: 0; border-bottom: 1px solid var(--paper-line); } }
