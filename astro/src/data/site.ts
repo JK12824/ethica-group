@@ -115,10 +115,10 @@ export const services: Service[] = [
     stage: 'Scaling and evolving',
     stageAsk: 'Help us decide where to expand AI use, what to delegate and how to oversee it.',
     question: 'What should you ask the board to approve, and on what conditions?',
-    intro: 'You’re asking the board to commit funding or resources, such as moving from an AI pilot to wider rollout. I help you turn the proposed initiatives into a recommendation the board can approve, attach conditions to and review.',
+    intro: 'You’re asking the board to commit funding or resources, such as moving from an AI pilot to wider rollout. We help you turn the proposed initiatives into a recommendation the board can approve, attach conditions to and review.',
     summaryHeading: 'Decide where to scale AI next',
     summary:
-      'You’re ready to build on what works. I provide independent counsel as you decide where to expand, what to delegate and how to oversee it.',
+      'You’re ready to build on what works. We provide independent counsel as you decide where to expand, what to delegate and how to oversee it.',
     leaveWithLead: 'You get',
     leaveWith: 'executive challenge as decisions arise and board-ready briefings on major decisions.',
     deliverableTitle: 'A board-ready recommendation',
@@ -130,7 +130,7 @@ export const services: Service[] = [
       'Who owns delivery and the benefits, what the board reviews next, and when to expand, pause or stop.',
     ],
     processTitle: 'What we work through',
-    processIntro: 'I can advise on one board decision or work with your leadership team as decisions arise. Where comparable industry evidence is available, we use it to test the case for investment.',
+    processIntro: 'We can advise on one board decision or work with your leadership team as decisions arise. Where comparable industry evidence is available, we use it to test the case for investment.',
     ordered: false,
     steps: [
       { title: 'Test the case', body: 'Check the evidence of value, delivery costs and what could change the return.' },
